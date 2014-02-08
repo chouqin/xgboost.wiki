@@ -1,4 +1,4 @@
-# Parameters
+
 ## General Parameters
 * num_pbuffer - size of prediction buffer, used to buffer training results, normally set to number of training instances
 * booster_type - which booster to use  { 0:tree, 1: linear }
@@ -17,7 +17,7 @@ Specific booster is selected by parameter booster_type
 * bst:alpha   - L1 regularization term on weights, default 0
 * bst:lambda_bias - L2 regularization term on bias, default 0(no L1 reg on bias, this parameter is not important)
 
-# Project Layout
+## Project Layout
 The project have three layers, the listed files are commented headers that are useful to use code these layers.
 * Booster core interface: booster/xgboost.h, booster/xgboost_data.h. 
    * Provides a interface to a single gradient boosters, all implements hides behind this interface
