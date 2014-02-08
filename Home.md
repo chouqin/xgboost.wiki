@@ -1,5 +1,5 @@
 ## General Parameters
-* num_pbuffer - size of prediction buffer
+* num_pbuffer - size of prediction buffer, used to buffer results in training
 * booster_type - which booster to use, values { 0:tree, 1: linear model }
 * bst:num_feature - feature dimension used in boosting
 
