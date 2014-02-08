@@ -18,6 +18,6 @@ Specific booster is selected by parameter booster_type
 
 ## Project Layout
 * Booster core interface: booster/xgboost.h, booster/xgboost_data.h. 
-   1. Provides a interface to gradient booster, to use the 
+   * Provides a interface to gradient booster, to use the 
 * Booster ensemble base class: booster/xgboost_gbmbase.h, booster/xgboost_data.h
 * Booster task wrappers: 
