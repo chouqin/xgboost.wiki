@@ -1,4 +1,7 @@
 ## General Parameters
+* num_pbuffer - size of prediction buffer
+* bst:num_feature - feature dimension used in boosting
+
 ## Parameters for Booster:Tree
 * bst:eta  - step size(shrinkage) used in update
 * bst:gamma - minimum loss reduction required to make a split, the larger, the more conservative the algorithm will be
