@@ -17,7 +17,7 @@ Specific booster is selected by parameter booster_type
 * bst:lambda_bias - L2 regularization term on bias, default 0(no L1 reg on bias, this parameter is not important)
 
 ## Project Layout
-The project have three layers, the listed files are commented headers that are useful to understand these layers.
+The project have three layers, the listed files are commented headers that are useful to use code these layers.
 * Booster core interface: booster/xgboost.h, booster/xgboost_data.h. 
    * Provides a interface to a single gradient boosters, all implements hides behind this interface
    * Use this interface to add new implementation boosters, or use create booster to do specific tasks
