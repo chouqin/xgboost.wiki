@@ -4,6 +4,7 @@
 * bst:num_feature - feature dimension used in boosting, set to maximum dimension of the feature
 
 ## Parameters for Boosters
+Specific booster is selected by parameter booster_type 
 ### Boosting Regression Tree
 * bst:eta  - step size(shrinkage) used in update, default value 0.3
 * bst:gamma - minimum loss reduction required to make a split, the larger, the more conservative the algorithm will be
