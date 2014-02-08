@@ -22,6 +22,6 @@ Specific booster is selected by parameter booster_type
    * Use this interface to add new implementation boosters, or use create booster to do specific tasks
 * Booster ensemble base class: booster/xgboost_gbmbase.h
    * Provides a base class that provides useful code for booster ensemble, provides the buffering scheme.
-   * Use this class to create learner for specific tasks. Take this class, use Predict to get predictions and calculate gradient and second order gradient, put the statistics back to DoBoost to update the model.
+   * Use this class to create learner for customized loss function. Take class GBMBaseModel, use Predict to get predictions and calculate gradient and second order gradient, put the statistics back to DoBoost to update the model.
 * Booster task wrappers(TODO): regression, rank
    * Provides direct wrapper to do specific learning tasks
