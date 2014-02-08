@@ -1,5 +1,6 @@
 ## General Parameters
 * num_pbuffer - size of prediction buffer
+* booster_type - which booster to use, values { 0:tree, 1: linear model }
 * bst:num_feature - feature dimension used in boosting
 
 ## Parameters for Boosters
