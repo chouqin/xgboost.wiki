@@ -5,13 +5,13 @@
 
 ## Parameters for Boosters
 Specific booster is selected by parameter booster_type 
-### Boosting Regression Tree
+### Regression Tree
 * bst:eta  - step size(shrinkage) used in update, default value 0.3
 * bst:gamma - minimum loss reduction required to make a split, the larger, the more conservative the algorithm will be
 * bst:max_depth - maximum depth of the tree, default value 6
 * bst:min_child_weight - minimum sum of instance weight(hessian) allowed in a child, the smaller, the more conservative the algorithm will be. default value 1
 
-### Boosting Linear Model with L1/L2 Regularizatin (ElasticNet)
+### Linear Model with L1/L2 Regularizatin (ElasticNet)
 * bst:lambda  - L2 regularization term on weights, default 0
 * bst:alpha   - L1 regularization term on weights, default 0
 * bst:lambda_bias - L2 regularization term on bias, default 0(no L1 reg on bias, this parameter is not important)
