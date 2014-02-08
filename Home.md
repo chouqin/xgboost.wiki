@@ -15,3 +15,5 @@ Specific booster is selected by parameter booster_type
 * bst:lambda  - L2 regularization term on weights, default 0
 * bst:alpha   - L1 regularization term on weights, default 0
 * bst:lambda_bias - L2 regularization term on bias, default 0(no L1 reg on bias, this parameter is not important)
+
+## Project Layout
