@@ -17,6 +17,7 @@ Specific booster is selected by parameter booster_type
 * bst:lambda_bias - L2 regularization term on bias, default 0(no L1 reg on bias, this parameter is not important)
 
 ## Project Layout
-* Booster core interface: booster/xgboost.h, booster/xgboost_data.h. 1. Provides a interface to gradient booster, to use the 
+* Booster core interface: booster/xgboost.h, booster/xgboost_data.h. 
+   1. Provides a interface to gradient booster, to use the 
 * Booster ensemble base class: booster/xgboost_gbmbase.h, booster/xgboost_data.h
 * Booster task wrappers: 
