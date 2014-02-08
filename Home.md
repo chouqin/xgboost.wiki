@@ -1,7 +1,7 @@
 ## General Parameters
 * num_pbuffer - size of prediction buffer, used to buffer training results, normally set to number of training instances
 * booster_type - which booster to use  { 0:tree, 1: linear }
-* silent - prevent the code from printing things
+* silent - prevent the code from printing things, default 0
 * bst:num_feature - feature dimension used in boosting, set to maximum dimension of the feature
 
 ## Parameters for Boosters
