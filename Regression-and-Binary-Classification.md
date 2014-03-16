@@ -1,6 +1,29 @@
-Here we introduce how to use XGBoost to accomplish regression and binary classification tasks.
+Here we introduce how to use XGBoost to accomplish regression and binary classification tasks. Here we use negative log likelihood as the binary classification loss function, so the training process of binary classification is the same as logistic regression. 
 
 ## Boosters
+There are two kinds of boosters in XGBoost for regression, tree booster and linear booster
+
+### General Parameter for Regression and Binary Classification
+* base_score  - the initial prediction score of instance
+* loss_type  - the loss type for regression and binary classification tasks. 0 means using identity transformation on linear combination and square loss, 1 means using logsitic transformation and negative log-likehood loss, 2 is the same as 1, but is used for binary classification scenario. 
+* eval_metric  - evaluation metrics for validation data. The setting is the same as the setting of loss_type
+* use_buffer  - 
+* seed  - random seed.
+* num_round  - the number of round for boosting.
+* save_period  - the period to save the model, setting save_period=10 means that for every 10 rounds XGBoost will save the model 
+* task  - The name of the task
+* data  - The path of training data
+* test:data  - The path of test data
+* model_in  - 
+* model_out  - 
+* model_dir  - 
+* fmap  - 
+* name_dump  - 
+* name_dumppath  - 
+* name_pred  - 
+* dump_stats  - 
+* interact:action  - 
+
 ### Tree Booster
 Tree Booster partitions the data into small clusters and use the cluster index as new features to further minimize the objective functions. The partition strategy recursively partition data instances by growing a binary tree(Similar to [decision tree learning](http://en.wikipedia.org/wiki/Decision_tree_learning) process, except that decision tree learning uses the information gain or gini impurity as objective, and tree booster used specified objective), so it is called tree booster.
   
