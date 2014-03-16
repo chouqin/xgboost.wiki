@@ -4,12 +4,12 @@ XGBoost(short for eXtreme Gradient Boosting) is an efficient general purpose gra
 ## General Parameters
 First we introduce some general parameters. General parameters must be set no matter which boosting model or objective function is chosen for experiments.
 * num_pbuffer - size of prediction buffer, normally set to number of training instances. The buffers are used to save the prediction results of last boosting step. 
-* booster_type - which booster to use. 0 means using tree boosters, 1 means using linear boosters. If booster_type is set to 0 and regression type objective is used meanwhile, xgboost is running the classic GBRT(Gradient Boosting Regression Tree). 
+* booster_type - which booster to use. 0 means using tree boosters, 1 means using linear boosters. The details about different boosters are described [here](https://github.com/tqchen/xgboost/wiki/Boosters). 
 * silent - 1 means printing running messages, 0 means silent mode.
 * bst:num_feature - feature dimension used in boosting, set to maximum dimension of the feature
 
 ## Models
-### [Regression and Binary Classification](https://github.com/tqchen/xgboost/wiki/Regression-and-Binary-Classification)
+* [Regression and Binary Classification](https://github.com/tqchen/xgboost/wiki/Regression-and-Binary-Classification)
 
 ## Project Layout
 The project have three layers, the listed files are commented headers that are useful to use code these layers.
