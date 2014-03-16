@@ -4,7 +4,7 @@ Here we introduce how to use XGBoost to accomplish regression and binary classif
 There are two kinds of boosters in XGBoost for regression, tree booster and linear booster
 
 ### General Parameter for Regression and Binary Classification
-* base_score  - the initial prediction score of instance
+* base_score  - the initial prediction score of all instances
 * loss_type  - the loss type for regression and binary classification tasks. 0 means using identity transformation on linear combination and square loss, 1 means using logsitic transformation and negative log-likehood loss, 2 is the same as 1, but is used for binary classification scenario. 
 * eval_metric  - evaluation metrics for validation data. The setting is the same as the setting of loss_type
 * use_buffer  - 
