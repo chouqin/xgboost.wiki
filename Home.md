@@ -8,6 +8,10 @@ First we introduce some general parameters. General parameters must be set no ma
 * silent - 1 means printing running messages, 0 means silent mode.
 * bst:num_feature - feature dimension used in boosting, set to maximum dimension of the feature
 
+## Boosters
+* [Tree Booster](https://github.com/tqchen/xgboost/wiki/Tree-Booster)
+* [Linear Booster](https://github.com/tqchen/xgboost/wiki/Linear-Booster)
+
 ## Models
 * [Regression and Binary Classification](https://github.com/tqchen/xgboost/wiki/Regression-and-Binary-Classification)
 
