@@ -9,7 +9,7 @@ First we introduce some general parameters. General parameters must be set no ma
 * bst:num_feature - feature dimension used in boosting, set to maximum dimension of the feature
 
 ## Models
-### [Regression and Classification](https://github.com/tqchen/xgboost/wiki/Regression-and-Classification)
+### [Regression and Binary Classification](https://github.com/tqchen/xgboost/wiki/Regression-and-Binary-Classification)
 
 ## Project Layout
 The project have three layers, the listed files are commented headers that are useful to use code these layers.
