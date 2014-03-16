@@ -1,7 +1,11 @@
+## Introduction
+xgboost(short for eXtreme gradient boosting) is an efficient general purpose gradient boosting (tree) library. Via easy configuration, we can use different boosting models and objective functions to fit the real world data. 
+
 ## General Parameters
-* num_pbuffer - size of prediction buffer, used to buffer training results, normally set to number of training instances
-* booster_type - which booster to use  { 0:tree, 1: linear }
-* silent - prevent the code from printing things, default 0
+First we introduce some general parameters. General parameters must be set no matter which boosting model or objective function is chosen for experiments.
+* num_pbuffer - size of prediction buffer, normally set to number of training instances. The buffers are used to save the prediction results of last boosting step. 
+* booster_type - which booster to use. 0 means using tree boosters, 1 means using linear boosters. If booster_type is set to 0 and regression type objective is used meanwhile, xgboost is running the classic GBRT(Gradient Boosting Regression Tree). 
+* silent - 1 means printing running messages, 0 means silent mode.
 * bst:num_feature - feature dimension used in boosting, set to maximum dimension of the feature
 
 ## Parameters for Boosters
