@@ -1,5 +1,4 @@
-## Boosters
-There are two kinds of boosters in XGBoost.
+There are two kinds of boosters in XGBoost, tree booster and linear booster
 
 ### Tree Booster
 Tree Booster partitions the data into small clusters and use the cluster index as new features to further minimize the objective functions. The partition strategy recursively partition data instances by growing a binary tree(Similar to [decision tree learning](http://en.wikipedia.org/wiki/Decision_tree_learning) process, except that decision tree learning uses the information gain or gini impurity as objective, and tree booster used specified objective), so it is called tree booster.
