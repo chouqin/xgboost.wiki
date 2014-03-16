@@ -1,5 +1,5 @@
 ## Introduction
-xgboost(short for eXtreme gradient boosting) is an efficient general purpose gradient boosting (tree) library. Via easy configuration, we can use different boosting models and objective functions to fit the real world data. 
+XGBoost(short for eXtreme Gradient Boosting) is an efficient general purpose gradient boosting (tree) library. Via easy configuration, we can use different boosting models and objective functions to fit the real world data. 
 
 ## General Parameters
 First we introduce some general parameters. General parameters must be set no matter which boosting model or objective function is chosen for experiments.
@@ -8,9 +8,12 @@ First we introduce some general parameters. General parameters must be set no ma
 * silent - 1 means printing running messages, 0 means silent mode.
 * bst:num_feature - feature dimension used in boosting, set to maximum dimension of the feature
 
-## Parameters for Boosters
-Specific booster is selected by parameter booster_type 
-### Regression Tree
+## Boosters
+### Tree Booster
+Tree Booster partitions the data into small clusters and use the cluster index as new indicator features to further minimize the objective functions. As the partition strategy is recursively partition data instances by growing a binary tree, so 
+
+  
+#### Parameter for Tree Booster
 * bst:eta  - step size(shrinkage) used in update, default value 0.3
 * bst:gamma - minimum loss reduction required to make a split, the larger, the more conservative the algorithm will be
 * bst:max_depth - maximum depth of the tree, default value 6
