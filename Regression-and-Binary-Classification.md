@@ -1,6 +1,8 @@
 Here we introduce how to use XGBoost to accomplish regression and binary classification tasks. Here we use negative log likelihood as the binary classification loss function, so the loss of binary classification is the same as logistic regression. If tree booster is used in regression tasks, the XGBoost will run the classic gradient boosting regression tree model.
 
 ### Parameter for Regression and Binary Classification
+* num_round 
+ - the number of round for boosting.
 * base_score [ default=0.5 ]
   - the initial prediction score of all instances
 * loss_type [ default=0 ] options: 0 linear regression, 1 logistic regression, 2 logistic binary classification
@@ -11,8 +13,7 @@ Here we introduce how to use XGBoost to accomplish regression and binary classif
  -  whether create binary buffer for text input, this normally will speedup loading when do training repeatively 
 * seed [ default=0 ]
  - random number seed.
-* num_round 
- - the number of round for boosting.
+
 * save_period  - the period to save the model, setting save_period=10 means that for every 10 rounds XGBoost will save the model 
 * task  - The name of the task
 * data  - The path of training data
