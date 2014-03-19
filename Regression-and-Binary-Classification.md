@@ -13,7 +13,7 @@ Here we introduce how to use XGBoost to accomplish regression and binary classif
 * test:data  - The path of test data
 * model_in  - 
 * model_out  - 
-* model_dir  - 
+* model_dir  - The output directory of the saved models
 * fmap  - 
 * name_dump  - 
 * name_dumppath  - 
