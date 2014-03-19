@@ -3,6 +3,10 @@ Here we introduce how to use XGBoost to accomplish regression and binary classif
 ### Parameter for Regression and Binary Classification
 * num_round 
  - the number of round for boosting.
+* data 
+  - The path of training data
+* test:data  
+  - The path of test data to do prediction
 * base_score [ default=0.5 ]
   - the initial prediction score of all instances
 * loss_type [ default=0 ] options: 0 linear regression, 1 logistic regression, 2 logistic binary classification
@@ -13,19 +17,22 @@ Here we introduce how to use XGBoost to accomplish regression and binary classif
  -  whether create binary buffer for text input, this normally will speedup loading when do training repeatively 
 * seed [ default=0 ]
  - random number seed.
+* save_period [default=0] 
+ - the period to save the model, setting save_period=10 means that for every 10 rounds XGBoost will save the model, setting it to 0 means not save any model during training.
+* task [default=train] options: train, test, eval, dump
+  - The name of the task, train for training using data, test for making prediction from test:data, eval for evaluating statistics, dump for dump the learned model into text format(preliminary)
+* model_in [default=NULL]
+  - path to input model, needed for test, eval, dump, if it is specified in training, xgboost will continue training from the input model
+* model_out [default=NULL]
+  - path to output model after training finishes, if not specified, will output like 0003.model where 0003 is round number.
+* model_dir [default=models]
+  - The output directory of the saved models during training
+* fmap  
+  - feature map, used for dump model
+* name_dump [default=dump.txt] 
+  - name of model dump file
+* name_pred [default=pred.txt]
+  - name of prediction file, used in test mode
 
-* save_period  - the period to save the model, setting save_period=10 means that for every 10 rounds XGBoost will save the model 
-* task  - The name of the task
-* data  - The path of training data
-* test:data  - The path of test data
-* model_in  - 
-* model_out  - 
-* model_dir  - The output directory of the saved models
-* fmap  - 
-* name_dump  - 
-* name_dumppath  - 
-* name_pred  - 
-* dump_stats  - 
-* interact:action  - 
 
 ### Demo
