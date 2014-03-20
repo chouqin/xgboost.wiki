@@ -1,5 +1,6 @@
+Before running XGboost, we must set three parts of parameters, general parameters, booster parameters and model parameters. General parameters must be set no matter which boosting model or objective function is chosen for experiments. Booster parameters depends on which booster you have chosen. Model parameters depends on the learning scenario, for example, regression tasks use different parameters with ranking tasks. 
+
 ### General Parameters
-First we introduce some general parameters. General parameters must be set no matter which boosting model or objective function is chosen for experiments.
 * num_pbuffer
   - size of prediction buffer, normally set to number of training instances. The buffers are used to save the prediction results of last boosting step. 
 * booster_type 
