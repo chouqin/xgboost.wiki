@@ -22,6 +22,9 @@ First we introduce some general parameters. General parameters must be set no ma
   - minimum sum of instance weight(hessian) allowed in a child. If the tree partition step bring a leaf node with the sum of instance weight less than bst:min_child_weight, the partition will be given up. The smaller, the more conservative the algorithm will be.
 * bst:subsample [default=1] 
   - subsample ratio of the training instance. Setting it to 0.5 means that XGBoost randomly collected half of the data instances to grow trees and this will prevent overfitting.
+* tree_maker [default=1]
+* interact:expand
+* interact:remove
 
 #### Parameter for Linear Booster
 * bst:lambda  
