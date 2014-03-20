@@ -7,9 +7,34 @@ The path of the regression and binary classification demo is at xgboost/demo/mus
 python mapfeat.py
 python mknfold.py agaricus.txt 1
 ```
+Then two files, 'agaricus.txt.train' and 'agaricus.txt.test' will be generated for experiments
+XGBoost's data format is the same as Libsvm's for running regression and binary classification tasks for convenience. 
 
-XGBoost's data format is the same as Libsvm's in running regression and binary classification tasks. 
+Then we can run the training process:
+```
+../../xgboost mushroom.conf
+```
 
+mushroom.conf is the configuration for experiment, each line containing the [attribute]=[value] configuration.
 
+```
+# General Parameters
+booster_type = 0
+loss_type = 2
+
+# Tree Booster Parameters
+bst:tree_maker=2
+bst:eta=1.0
+bst:gamma=1.0
+bst:min_child_weight=1   
+bst:max_depth=3 
+
+# Regression Parameters
+num_round=2
+save_period=0
+data = "agaricus.txt.train"
+eval[test] = "agaricus.txt.test"
+test:data =  "agaricus.txt.test"      
+```
 
 The complete parameter setting is described [here](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters)
