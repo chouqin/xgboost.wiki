@@ -9,7 +9,7 @@ XGBoost(short for eXtreme Gradient Boosting) is an efficient general purpose gra
 * [Regression and Binary Classification](https://github.com/tqchen/xgboost/wiki/Regression-and-Binary-Classification)
 
 ## Parameter Setting
-[Parameters](https://github.com/tqchen/xgboost/wiki/Parameters)
+* [Parameters](https://github.com/tqchen/xgboost/wiki/Parameters)
 
 ## Project Layout
 The project have three layers, the listed files are commented headers that are useful to use code these layers.
