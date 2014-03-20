@@ -24,9 +24,12 @@ First we introduce some general parameters. General parameters must be set no ma
   - subsample ratio of the training instance. Setting it to 0.5 means that XGBoost randomly collected half of the data instances to grow trees and this will prevent overfitting.
 
 #### Parameter for Linear Booster
-* bst:lambda  - L2 regularization term on weights, default 0
-* bst:alpha   - L1 regularization term on weights, default 0
-* bst:lambda_bias - L2 regularization term on bias, default 0(no L1 reg on bias because it is not important)
+* bst:lambda  
+  - L2 regularization term on weights, default 0
+* bst:alpha   
+  - L1 regularization term on weights, default 0
+* bst:lambda_bias 
+  - L2 regularization term on bias, default 0(no L1 reg on bias because it is not important)
 
 ### Model Parameters 
 #### Regression and Binary Classification Parameters 
