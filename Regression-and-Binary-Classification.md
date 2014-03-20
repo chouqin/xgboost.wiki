@@ -37,4 +37,16 @@ eval[test] = "agaricus.txt.test"
 test:data =  "agaricus.txt.test"      
 ```
 
-The complete parameter setting is described [here](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters). For GBRT, we should set three parts of parameters including [general parameters](https://github.com/tqchen/xgboost/wiki/Parameters#general-parameters), [tree booster parameters](https://github.com/tqchen/xgboost/wiki/Parameters#parameter-for-tree-booster) and [regression parameters](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters)
+The complete parameter setting is described [here](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters). For GBRT, we should set three parts of parameters including [general parameters](https://github.com/tqchen/xgboost/wiki/Parameters#general-parameters), [tree booster parameters](https://github.com/tqchen/xgboost/wiki/Parameters#parameter-for-tree-booster) and [regression parameters](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters). Except putting the parameters in the configuration file, we can set them by passing them as arguments as blow:
+
+```
+../../xgboost mushroom.conf bst:max_depth=6
+```
+This means that the parameter bst:max_depth will be set as 6 rather than 3 in the conf file.
+
+After training, we can use the output model to get the prediction of the test data
+```
+../../xgboost mushroom.conf task=dump model_in=0003.model name_dump=dump.raw.txt 
+
+../../xgboost mushroom.conf task=dump model_in=0003.model fmap=featmap.txt name_dump=dump.nice.txt
+```
