@@ -1,5 +1,5 @@
 ## Introduction
-XGBoost(short for eXtreme Gradient Boosting) is an efficient general purpose gradient boosting (tree) library. Via easy configuration, we can use different boosting models and objective functions to fit the real world data. 
+XGBoost(short for eXtreme Gradient Boosting) is an efficient general purpose gradient boosting (tree) library. Via easy configuration, we can use different boosting models and objective functions to fit the real world data. For quick start you can refer to [the demo for regression and binary classification](https://github.com/tqchen/xgboost/wiki/Regression-and-Binary-Classification)
 
 ## Boosters
 * [Tree Booster](https://github.com/tqchen/xgboost/wiki/Tree-Booster)
