@@ -47,6 +47,5 @@ This means that the parameter bst:max_depth will be set as 6 rather than 3 in th
 After training, we can use the output model to get the prediction of the test data
 ```
 ../../xgboost mushroom.conf task=dump model_in=0003.model name_dump=dump.raw.txt 
-
 ../../xgboost mushroom.conf task=dump model_in=0003.model fmap=featmap.txt name_dump=dump.nice.txt
 ```
