@@ -1,3 +1,4 @@
+### Brief
 Here we introduce how to use XGBoost to accomplish regression and binary classification tasks. In XGBoost we use negative log likelihood as the binary classification loss function, so the loss of binary classification is the same as logistic regression. If tree booster is used in regression tasks, the XGBoost will run the classic gradient boosting regression tree model. 
 
 ### Demo
