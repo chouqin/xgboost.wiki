@@ -50,7 +50,7 @@ After training, we can use the output model to get the prediction of the test da
 ../../xgboost mushroom.conf task=pred model_in=0003.model
 ```
 
-Finally, XGBoost can display the models in text files:
+Finally, XGBoost can display the models in text files and we can scan the model in an easy way:
 ```
 ../../xgboost mushroom.conf task=dump model_in=0003.model name_dump=dump.raw.txt 
 ../../xgboost mushroom.conf task=dump model_in=0003.model fmap=featmap.txt name_dump=dump.nice.txt
