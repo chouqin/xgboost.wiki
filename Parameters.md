@@ -18,7 +18,7 @@ Before running XGboost, we must set three parts of parameters, general parameter
 * bst:gamma 
   - minimum loss reduction required to make a further partition on a leaf node of the tree. the larger, the more conservative the algorithm will be. 
 * bst:max_depth [default=6] 
-  - maximum depth of the tree
+  - maximum depth of a tree
 * bst:min_child_weight [default=1] 
   - minimum sum of instance weight(hessian) allowed in a child. If the tree partition step bring a leaf node with the sum of instance weight less than bst:min_child_weight, the partition will be given up. The smaller, the more conservative the algorithm will be.
 * bst:subsample [default=1] 
