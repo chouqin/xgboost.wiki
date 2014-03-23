@@ -8,15 +8,20 @@ Here we demonstrate how to use XGBoost to accomplish a regression task. The path
 python mapfeat.py
 python mknfold.py agaricus.txt 1
 ```
-Then two files, 'agaricus.txt.train' and 'agaricus.txt.test' will be generated as training set and test set for experiments
-XGBoost's data format is the same as Libsvm's for running regression for convenience. 
-
+Then two files, 'agaricus.txt.train' and 'agaricus.txt.test' will be generated as training set and test set.
+XGBoost's data format is the same as Libsvm's for running regression for convenience, and an example of data is below:
+```
+1 101:1.2 102:0.03
+0 1:2.1 10001:300 10002:400 
+...
+```
+Each line represent a single instance, and in the first line '1' is the instance label,'101' and '102' are feature indice, '1.2' and '0.03' are feature values.
 Then we can run the training process:
 ```
 ../../xgboost mushroom.conf
 ```
 
-mushroom.conf is the configuration for experiment, each line containing the [attribute]=[value] configuration:
+mushroom.conf is the configuration for both training and testing. Each line containing the [attribute]=[value] configuration:
 
 ```
 # General Parameters
@@ -38,14 +43,29 @@ eval[test] = "agaricus.txt.test" #The path of validation data, here [test] sets 
 test:data =  "agaricus.txt.test" #The path of test data      
 ```
 
-The complete parameter settings and desciptions are [here](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters). For GBRT, we should set three parts of parameters including [general parameters](https://github.com/tqchen/xgboost/wiki/Parameters#general-parameters), [tree booster parameters](https://github.com/tqchen/xgboost/wiki/Parameters#parameter-for-tree-booster) and [regression parameters](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters). Except putting the parameters in the configuration file, we can set them by passing them as arguments as blow:
+The complete parameter settings and detailed desciptions are [here](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters). For GBRT, we should set three parts of parameters including [general parameters](https://github.com/tqchen/xgboost/wiki/Parameters#general-parameters), [tree booster parameters](https://github.com/tqchen/xgboost/wiki/Parameters#parameter-for-tree-booster) and [regression parameters](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters). Except putting the parameters in the configuration file, we can set them by passing them as arguments as blow:
 
 ```
 ../../xgboost mushroom.conf bst:max_depth=6
 ```
 This means that the parameter bst:max_depth will be set as 6 rather than 3 in the conf file.
 
-After training, we can use the output model to get the prediction of the test data
+In this example, we use tree booster for gradient boosting. If you would like to use linear booster for regression, you can keep all the parameters except booster_type and the tree booster parameters as below:
+
+```
+# General Parameters
+booster_type = 1 #choose the linear booster
+...
+
+# Change Tree Booster Parameters into Linear Booster Parameters
+bst:lambda = 0.01 #L2 regularization term on weights, default 0
+bst:alpha = 0.01 #L2 regularization term on weights, default 0
+bst:lambda_bias = 0.01 #L2 regularization term on bias, default 0
+
+# Regression Parameters
+...
+```
+After training, we can use the output model to get the prediction of the test data:
 ```
 ../../xgboost mushroom.conf task=pred model_in=0003.model
 ```
@@ -55,4 +75,4 @@ Finally, XGBoost can display the models in text files and we can scan the model 
 ../../xgboost mushroom.conf task=dump model_in=0003.model name_dump=dump.raw.txt 
 ../../xgboost mushroom.conf task=dump model_in=0003.model fmap=featmap.txt name_dump=dump.nice.txt
 ```
-In this demo, the tree boosters obtained will be printed in dump.raw.txt and dump.nice.txt, and the latter one is easier to understand with feature mapping.
+In this demo, the tree boosters obtained will be printed in dump.raw.txt and dump.nice.txt, and the latter one is easier to understand because of feature mapping.
