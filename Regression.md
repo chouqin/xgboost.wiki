@@ -59,7 +59,7 @@ booster_type = 1 #choose the linear booster
 
 # Change Tree Booster Parameters into Linear Booster Parameters
 bst:lambda = 0.01 #L2 regularization term on weights, default 0
-bst:alpha = 0.01 #L2 regularization term on weights, default 0
+bst:alpha = 0.01 #L1 regularization term on weights, default 0
 bst:lambda_bias = 0.01 #L2 regularization term on bias, default 0
 
 # Regression Parameters
