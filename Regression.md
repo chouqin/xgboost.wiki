@@ -1,14 +1,14 @@
 ### Brief
-Using XGBoost for binary classification is very similar for regression. We suggest that you can see the [regression demo](https://github.com/tqchen/xgboost/wiki/Regression#Demo) first. In XGBoost we use negative log likelihood as the binary classification loss function, so the loss of binary classification is the same as the one in logistic regression. 
+Using XGBoost for regression is very similar to using it for binary classification. We suggest that you can see the [binary classification demo](https://github.com/tqchen/xgboost/wiki/binary_classification#Demo) first. In XGBoost if we use negative log likelihood as the loss function for regression, the training procedure is same as training binary classifier of XGBoost. 
 
 ### demo
-The path of the binary classification demo is at **xgboost/demo/binary_classification**. The demo for binary classification is almost the same as the regression demo, except a little difference in general parameter:
+The path of the regression demo is at **xgboost/demo/regression**. The dataset we used is the [computer hardware dataset from UCI repository](https://archive.ics.uci.edu/ml/datasets/Computer+Hardware). The demo for regression is almost the same as the binary classification demo, except a little difference in general parameter:
 ```
 #general parameter
-loss_type=2 #loss_type=2 means we use negative log-likelihood for binary classification
+loss_type=1 #loss_type=1 means we use negative log-likelihood for regression
 ...
 # Tree Booster Parameters
 ...
-# Binary Classification Parameters
+# Regression Parameters
 ...
 ```
