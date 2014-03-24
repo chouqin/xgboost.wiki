@@ -50,7 +50,7 @@ The complete parameter settings and detailed desciptions are [here](https://gith
 ```
 This means that the parameter bst:max_depth will be set as 6 rather than 3 in the conf file.
 
-
+In this example, we use tree booster for gradient boosting. If you would like to use linear booster for regression, you can keep all the parameters except booster_type and the tree booster parameters as below:
 ```
 # General Parameters
 booster_type = 1 #choose the linear booster
@@ -70,8 +70,6 @@ After training, we can use the output model to get the prediction of the test da
 ../../xgboost mushroom.conf task=pred model_in=0003.model
 ```
 For binary classification, the output predictions are confidence scores. This can be easily changed to binary classification result by thresholding.
-
-In this example, we use tree booster for gradient boosting. If you would like to use linear booster for regression, you can keep all the parameters except booster_type and the tree booster parameters as below:
 
 Finally, XGBoost can display the models in text files and we can scan the model in an easy way:
 ```
