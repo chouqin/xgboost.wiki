@@ -1,8 +1,8 @@
 ### Brief
-XGBoost can be used for regression tasks by iteratively generating [boosters](https://github.com/tqchen/xgboost/wiki#boosters) to approach targets. 
+XGBoost can be used for binary classification tasks by iteratively generating [boosters](https://github.com/tqchen/xgboost/wiki#boosters) to approach targets. 
 
 ### Demo
-Here we demonstrate how to use XGBoost to accomplish a regression task. The path of the regression demo is at **xgboost/demo/regression**, and the script runexp.sh can be used to run the demo. Here we use [mushroom dataset](https://archive.ics.uci.edu/ml/datasets/Mushroom) from UCI machine learning repository. We use the [tree booster](https://github.com/tqchen/xgboost/wiki/Tree-Booster) and negative log-likehood as objective in our setting. This indicates that we accomplish our task using classic [gradient boosting regression tree](https://statweb.stanford.edu/~jhf/ftp/stobst.pdf)(GBRT), which is a promising method for regression. First we will transform the dataset into classic [Libsvm](http://www.csie.ntu.edu.tw/~cjlin/libsvm/) format and split the data into training set and test set by running:
+Here we demonstrate how to use XGBoost to accomplish a binary classification task. The path of the binary classification demo is at **xgboost/demo/binary_classification**, and the script runexp.sh can be used to run the demo. Here we use [mushroom dataset](https://archive.ics.uci.edu/ml/datasets/Mushroom) from UCI machine learning repository. We use the [tree booster](https://github.com/tqchen/xgboost/wiki/Tree-Booster) and negative log-likehood as objective in our setting. This indicates that we accomplish our task using classic [gradient boosting regression tree](https://statweb.stanford.edu/~jhf/ftp/stobst.pdf)(GBRT), which is a promising method for binary classification. First we will transform the dataset into classic [Libsvm](http://www.csie.ntu.edu.tw/~cjlin/libsvm/) format and split the data into training set and test set by running:
 
 ```
 python mapfeat.py
@@ -26,7 +26,7 @@ mushroom.conf is the configuration for both training and testing. Each line cont
 ```
 # General Parameters
 booster_type = 0 #choose the tree booster
-loss_type = 1 #choose negative log-likelihood as loss function for regression
+loss_type = 2 #choose negative log-likelihood as loss function for binary classification
 
 # Tree Booster Parameters
 bst:tree_maker=2
@@ -69,6 +69,7 @@ After training, we can use the output model to get the prediction of the test da
 ```
 ../../xgboost mushroom.conf task=pred model_in=0003.model
 ```
+For binary classification, the output predictions are confidence scores. This can be easily changed to binary classification result by thresholdiing.
 
 Finally, XGBoost can display the models in text files and we can scan the model in an easy way:
 ```
