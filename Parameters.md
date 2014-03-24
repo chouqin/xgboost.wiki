@@ -55,8 +55,8 @@ Before running XGboost, we must set three parts of parameters, general parameter
  - random number seed.
 * save_period [default=0] 
  - the period to save the model, setting save_period=10 means that for every 10 rounds XGBoost will save the model, setting it to 0 means not save any model during training.
-* task [default=train] options: train, test, eval, dump
-  - The name of the task, train for training using data, test for making prediction from test:data, eval for evaluating statistics, dump for dump the learned model into text format(preliminary)
+* task [default=train] options: train, pred, eval, dump
+  - The name of the task, train for training using data, pred for making prediction from test:data, eval for evaluating statistics, dump for dump the learned model into text format(preliminary)
 * model_in [default=NULL]
   - path to input model, needed for test, eval, dump, if it is specified in training, xgboost will continue training from the input model
 * model_out [default=NULL]
