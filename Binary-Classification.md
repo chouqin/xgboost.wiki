@@ -9,7 +9,7 @@ python mapfeat.py
 python mknfold.py agaricus.txt 1
 ```
 Then two files, 'agaricus.txt.train' and 'agaricus.txt.test' will be generated as training set and test set.
-XGBoost's data format is the same as Libsvm's for running regression for convenience, and an example of data is below:
+XGBoost's data format is the same as Libsvm's for running binary classification for convenience, and an example of data is below:
 ```
 1 101:1.2 102:0.03
 0 1:2.1 10001:300 10002:400 
@@ -35,7 +35,7 @@ bst:gamma=1.0 #minimum loss reduction required to make a further partition on a 
 bst:min_child_weight=1  #minimum sum of instance weight(hessian) allowed in a child
 bst:max_depth=3 #maximum depth of a tree
 
-# Regression Parameters
+# Binary Classification Parameters
 num_round=2 #the number of round for boosting
 save_period=0 #0 means do not save any model except the final round model
 data = "agaricus.txt.train" #The path of training data
@@ -43,28 +43,13 @@ eval[test] = "agaricus.txt.test" #The path of validation data, here [test] sets 
 test:data =  "agaricus.txt.test" #The path of test data      
 ```
 
-The complete parameter settings and detailed desciptions are [here](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters). For GBRT, we should set three parts of parameters including [general parameters](https://github.com/tqchen/xgboost/wiki/Parameters#general-parameters), [tree booster parameters](https://github.com/tqchen/xgboost/wiki/Parameters#parameter-for-tree-booster) and [regression parameters](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters). Except putting the parameters in the configuration file, we can set them by passing them as arguments as blow:
+The complete parameter settings and detailed desciptions are [here](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters). For GBRT, we should set three parts of parameters including [general parameters](https://github.com/tqchen/xgboost/wiki/Parameters#general-parameters), [tree booster parameters](https://github.com/tqchen/xgboost/wiki/Parameters#parameter-for-tree-booster) and [binary classification parameters](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters). Except putting the parameters in the configuration file, we can set them by passing them as arguments as blow:
 
 ```
 ../../xgboost mushroom.conf bst:max_depth=6
 ```
 This means that the parameter bst:max_depth will be set as 6 rather than 3 in the conf file.
 
-In this example, we use tree booster for gradient boosting. If you would like to use linear booster for regression, you can keep all the parameters except booster_type and the tree booster parameters as below:
-
-```
-# General Parameters
-booster_type = 1 #choose the linear booster
-...
-
-# Change Tree Booster Parameters into Linear Booster Parameters
-bst:lambda = 0.01 #L2 regularization term on weights, default 0
-bst:alpha = 0.01 #L1 regularization term on weights, default 0
-bst:lambda_bias = 0.01 #L2 regularization term on bias, default 0
-
-# Regression Parameters
-...
-```
 After training, we can use the output model to get the prediction of the test data:
 ```
 ../../xgboost mushroom.conf task=pred model_in=0003.model
