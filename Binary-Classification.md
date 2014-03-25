@@ -137,6 +137,9 @@ xgboost also support monitoring multiple metrics, suppose we also want to monito
 [0]	test-error:0.016139	test-negllik:0.029795	trainname-error:0.014433	trainname-negllik:0.027023
 [1]	test-error:0.000000	test-negllik:0.000000	trainname-error:0.001228	trainname-negllik:0.002457
 ```
+### Saving Progress Models
+If you want to save model every two round, simply set save_period=2. You will find 0002.model in the current folder. If you want to change the output folder of models, add model_dir=foldername. By default xgboost saves the model of last round.
+
 ### Additional Notes
 * Use multi-threading: if your machine support OpenMP, xgboost is naturally multi-threaded, to set number of parallel running threads to 10, add ```nthread=10``` to your configure
 * What are ```agaricus.txt.test.buffer``` and ```agaricus.txt.train.buffer``` generated during runexp.sh? 
