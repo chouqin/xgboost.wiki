@@ -1,10 +1,10 @@
 ### Introduction
-Here we demonstrate how to use XGBoost to accomplish a binary classification task. The path of the binary classification demo is at [demo/binary_classification](../blob/master/demo/binary_classification), and the script runexp.sh can be used to run the demo. Here we use [mushroom dataset](https://archive.ics.uci.edu/ml/datasets/Mushroom) from UCI machine learning repository. 
+This is the quick start tutorial for xgboost. Here we demonstrate how to use XGBoost to accomplish a binary classification task. The path of the binary classification demo is at [demo/binary_classification](../blob/master/demo/binary_classification), and the script runexp.sh can be used to run the demo. Here we use [mushroom dataset](https://archive.ics.uci.edu/ml/datasets/Mushroom) from UCI machine learning repository. 
 
 ### Tutorial
 
 #### Generate Input Data
-First we will transform the dataset into classic [Libsvm](http://www.csie.ntu.edu.tw/~cjlin/libsvm/) format and split the data into training set and test set by running:
+First we will transform the dataset into classic [LibSVM](http://www.csie.ntu.edu.tw/~cjlin/libsvm/) format and split the data into training set and test set by running:
 
 ```
 python mapfeat.py
@@ -145,7 +145,7 @@ If you want to save model every two round, simply set save_period=2. You will fi
 * What are ```agaricus.txt.test.buffer``` and ```agaricus.txt.train.buffer``` generated during runexp.sh? 
   - By default xgboost will automatically generate a binary format buffer of input data, with suffix ```buffer```. When next time you run xgboost, it detects if ```agaricus.txt.test.buffer``` exists, and automatically loads from binary buffer if possible, this can speedup training process when you do training many times. You can disable it by setting ```use_buffer=0```.
   - Buffer file can also be used as standalone input, i.e if buffer file exists, but original agaricus.txt.test was removed, xgboost will still run
-* Deviation from LIVSVM input format: xgboost is compatible with LIBSVM format, with following minor difference
+* Deviation from LibSVM input format: xgboost is compatible with LibSVM format, with following minor difference
   - xgboost allows feature index starts from 0
   - for binary classification, the label is 1 for positive, 0 for negative, instead of +1,-1
   - the feature indices in each line *do not* need to be sorted
