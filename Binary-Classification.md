@@ -105,4 +105,4 @@ In this demo, the tree boosters obtained will be printed in dump.raw.txt and dum
   - for binary classification, the label is 1 for positive, 0 for negative, instead of +1,-1
   - the feature indices in each line *do not* need to be sorted
 * Dump trees into text format: so far only tree model support text dump, you will need featmap.txt for nice dump
-  - Format of ```featmap.txt: <featureid> <featurename> <q or i>\n ```. q means this feature is a quantitative value, such as age, time. i means this feature is binary indicator feature
+  - Format of ```featmap.txt: <featureid> <featurename> <q or i>\n ```. q means this feature is a quantitative value, such as age, time. i means this feature is binary indicator feature. Feature id must be from 0 to number of features, in sorted order.
