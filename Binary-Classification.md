@@ -27,23 +27,22 @@ Then we can run the training process:
 mushroom.conf is the configuration for both training and testing. Each line containing the [attribute]=[value] configuration:
 
 ```conf
-# General Parameters
-booster_type = 0 #choose the tree booster
-loss_type = 2 #choose negative log-likelihood as loss function for binary classification
+# General Parameters, see comment for each definition
+booster_type = 0 # choose the tree booster, 0: tree, 1: linear
+loss_type = 2 # choose logistic regression loss function for binary classification
 
 # Tree Booster Parameters
-bst:tree_maker=2
-bst:eta=1.0 #step size shrinkage
-bst:gamma=1.0 #minimum loss reduction required to make a further partition on a leaf
-bst:min_child_weight=1  #minimum sum of instance weight(hessian) allowed in a child
-bst:max_depth=3 #maximum depth of a tree
+bst:eta = 1.0 # step size shrinkage
+bst:gamma = 1.0 # minimum loss reduction required to make a further partition on a leaf
+bst:min_child_weight = 1  # minimum sum of instance weight(hessian) allowed in a child
+bst:max_depth = 3 # maximum depth of a tree
 
 # Binary Classification Parameters
-num_round=2 #the number of round for boosting
-save_period=0 #0 means do not save any model except the final round model
-data = "agaricus.txt.train" #The path of training data
-eval[test] = "agaricus.txt.test" #The path of validation data, here [test] sets name of the validation set
-test:data =  "agaricus.txt.test" #The path of test data      
+num_round = 2 # the number of round for boosting
+save_period = 0 # 0 means do not save any model except the final round model
+data = "agaricus.txt.train" # The path of training data
+eval[test] = "agaricus.txt.test" # The path of validation data, here [test] sets name of the validation set
+test:data = "agaricus.txt.test" # The path of test data      
 ```
 We use the [tree booster](https://github.com/tqchen/xgboost/wiki/Tree-Booster) and negative log-likehood as objective in our setting. This indicates that we accomplish our task using classic [gradient boosting regression tree](https://statweb.stanford.edu/~jhf/ftp/stobst.pdf)(GBRT), which is a promising method for binary classification.
 
