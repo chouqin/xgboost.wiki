@@ -2,7 +2,7 @@
 XGBoost (short for eXtreme Gradient Boosting) is an efficient general purpose gradient boosting library. Via easy configuration, we can use different boosting models and objective functions to fit the real world data.
 
 ## Examples
-* [Binary Classification](https://github.com/tqchen/xgboost/wiki/Binary-Classification)(read this for **quick start**)
+* [Binary Classification](https://github.com/tqchen/xgboost/wiki/Binary-Classification)(**read me for quick start**)
 * [Regression](https://github.com/tqchen/xgboost/wiki/Regression)
 
 ## Boosters
