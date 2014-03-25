@@ -14,11 +14,11 @@ XGBoost (short for eXtreme Gradient Boosting) is an efficient general purpose gr
 
 ## Project Layout
 The project have three layers, the listed files are commented headers that are useful to use code these layers.
-* Booster core interface: booster/xgboost.h, booster/xgboost_data.h. 
+* Booster core interface: [booster/xgboost.h](../blob/master/booster/xgboost.h), [booster/xgboost_data.h](../blob/master/booster/xgboost_data.h). 
    * Provides a interface to a single gradient boosters, all implements hides behind this interface
    * Use this interface to add new implementation boosters, or use create booster to do specific tasks
-* Booster ensemble base class: booster/xgboost_gbmbase.h
+* Booster ensemble base class: [booster/xgboost_gbmbase.h](../blob/master/booster/gbm_base.h)
    * Provides a base class that provides useful code for booster ensemble, provides the buffering scheme.
    * Use this class to create customized learner with self-defined loss function. Take class GBMBaseModel, use Predict to get predictions and calculate gradient and second order gradient, put the statistics back to DoBoost to update the model.
-* Booster task wrappers(TODO): regression, rank
+* Booster task wrappers: [regression](../blob/master/regression), rank(TODO)
    * Provides direct wrapper to do specific learning tasks
