@@ -94,3 +94,15 @@ Finally, XGBoost can display the models in text files and we can scan the model 
 ../../xgboost mushroom.conf task=dump model_in=0003.model fmap=featmap.txt name_dump=dump.nice.txt
 ```
 In this demo, the tree boosters obtained will be printed in dump.raw.txt and dump.nice.txt, and the latter one is easier to understand because of usage of feature mapping featmap.txt
+
+## Additional Notes:
+* Use multi-threading: if your machine support OpenMP, xgboost is naturally multi-threaded, to set number of parallel running threads to 10, add ```nthread=10``` to your configure
+* What are ```agaricus.txt.test.buffer``` and ```agaricus.txt.train.buffer``` generated during runexp.sh? 
+  - By default xgboost will automatically generate a binary format buffer of input data, with suffix ```buffer```. When next time you run xgboost, it detects if ```agaricus.txt.test.buffer``` exists, and automatically loads from binary buffer if possible, this can speedup training process when you do training many times. You can disable it by setting ```use_buffer=0```.
+  - Buffer file can also be used as standalone input, i.e if buffer file exists, but original agaricus.txt.test was removed, xgboost will still run
+* Deviation from LIVSVM input format: xgboost is compatible with LIBSVM format, with following minor difference
+  - xgboost allows feature index starts from 0
+  - for binary classification, the label is 1 for positive, 0 for negative, instead of +1,-1
+  - the feature indices in each line *do not* need to be sorted
+* Dump trees into text format: so far only tree model support text dump, you will need featmap.txt for nice dump
+  - Format of ```featmap.txt: <featureid> <featurename> <q or i>\n ```. q means this feature is a quantitative value, such as age, time. i means this feature is binary indicator feature
