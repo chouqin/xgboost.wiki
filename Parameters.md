@@ -1,4 +1,7 @@
-Before running XGboost, we must set three parts of parameters, general parameters, booster parameters and model parameters. General parameters must be set no matter which boosting model or objective function is chosen for experiments. Booster parameters depends on which booster you have chosen. Model parameters depends on the learning scenario, for example, regression tasks use different parameters with ranking tasks. 
+Before running XGboost, we must set three types of parameters, general parameters, booster parameters and task parameters:
+- General parameters relates to which booster we are using to do boosting, commonly tree or linear model
+- Booster parameters depends on which booster you have chosen
+- Task parameters depends on the learning scenario, for example, regression tasks use different parameters with ranking tasks. 
 
 ### General Parameters
 * booster_type [default=0]
@@ -39,7 +42,7 @@ Before running XGboost, we must set three parts of parameters, general parameter
 * bst:lambda_bias 
   - L2 regularization term on bias, default 0(no L1 reg on bias because it is not important)
 
-### Model Parameters 
+### Task Parameters 
 #### Regression and Binary Classification Parameters 
 * num_round 
  - the number of round for boosting.
