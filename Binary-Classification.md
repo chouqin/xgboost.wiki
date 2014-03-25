@@ -3,6 +3,7 @@ Here we demonstrate how to use XGBoost to accomplish a binary classification tas
 
 ### Tutorial
 
+#### Generate Input Data
 First we will transform the dataset into classic [Libsvm](http://www.csie.ntu.edu.tw/~cjlin/libsvm/) format and split the data into training set and test set by running:
 
 ```
@@ -17,6 +18,8 @@ XGBoost's data format is the same as Libsvm's for running binary classification 
 ...
 ```
 Each line represent a single instance, and in the first line '1' is the instance label,'101' and '102' are feature indices, '1.2' and '0.03' are feature values. In the binary classification case, '1' is used to indicate positive samples, and '0' is used to indicate negative samples. We also support probability values in [0,1] as label, to indicate the probability of the instance being potitive.
+
+#### Training 
 Then we can run the training process:
 ```
 ../../xgboost mushroom.conf
@@ -82,6 +85,7 @@ bst:lambda_bias = 0.01
 ...
 ```
 
+#### Get Predictions and Dump Model
 After training, we can use the output model to get the prediction of the test data:
 ```
 ../../xgboost mushroom.conf task=pred model_in=0003.model
@@ -95,7 +99,14 @@ Finally, XGBoost can display the models in text files and we can scan the model 
 ```
 In this demo, the tree boosters obtained will be printed in dump.raw.txt and dump.nice.txt, and the latter one is easier to understand because of usage of feature mapping featmap.txt
 
-## Additional Notes:
+### Monitor Training Progress
+When you run training we can find there are messages displayed on screen
+```
+### Additional Notes:
+```
+
+
+### Additional Notes
 * Use multi-threading: if your machine support OpenMP, xgboost is naturally multi-threaded, to set number of parallel running threads to 10, add ```nthread=10``` to your configure
 * What are ```agaricus.txt.test.buffer``` and ```agaricus.txt.train.buffer``` generated during runexp.sh? 
   - By default xgboost will automatically generate a binary format buffer of input data, with suffix ```buffer```. When next time you run xgboost, it detects if ```agaricus.txt.test.buffer``` exists, and automatically loads from binary buffer if possible, this can speedup training process when you do training many times. You can disable it by setting ```use_buffer=0```.
