@@ -99,13 +99,44 @@ Finally, XGBoost can display the models in text files and we can scan the model 
 ```
 In this demo, the tree boosters obtained will be printed in dump.raw.txt and dump.nice.txt, and the latter one is easier to understand because of usage of feature mapping featmap.txt
 
-### Monitor Training Progress
+### Monitoring Progress
 When you run training we can find there are messages displayed on screen
 ```
-### Additional Notes:
+build GBRT with 6513 instances
+tree train end, 1 roots, 12 extra nodes, 0 pruned nodes ,max_depth=3
+[0]	test-error:0.016139
+boosting round 1, 0 sec elapsed
+
+build GBRT with 6513 instances
+tree train end, 1 roots, 10 extra nodes, 0 pruned nodes ,max_depth=3
+[1]	test-error:0.000000
 ```
+The messages for evaluation are printed into stderr, so if you want only to log the evaluation progress, simply type
+```
+../../xgboost mushroom.conf 2>log.txt
+```
+Then you can find the following content in log.txt
+```
+[0]	test-error:0.016139
+[1]	test-error:0.000000
+```
+We can also monitor both training and test statistics, by adding following lines to configure
+```conf
+eval[test] = "agaricus.txt.test" 
+eval[trainname] = "agaricus.txt.train" 
+```
+Run the command again, we can find the log file becomes
+```
+[0]	test-error:0.016139	trainname-error:0.014433
+[1]	test-error:0.000000	trainname-error:0.001228
+```
+The rule is eval[name-printed-in-log] = filename, then the file will be added to monitoring process, and evaluated each round.
 
-
+xgboost also support monitoring multiple metrics, suppose we also want to monitor average log-likelihood of each prediction during training, simply add ```eval_metric=logloss``` to configure. Run again, we can find the log file becomes
+```
+[0]	test-error:0.016139	test-negllik:0.029795	trainname-error:0.014433	trainname-negllik:0.027023
+[1]	test-error:0.000000	test-negllik:0.000000	trainname-error:0.001228	trainname-negllik:0.002457
+```
 ### Additional Notes
 * Use multi-threading: if your machine support OpenMP, xgboost is naturally multi-threaded, to set number of parallel running threads to 10, add ```nthread=10``` to your configure
 * What are ```agaricus.txt.test.buffer``` and ```agaricus.txt.train.buffer``` generated during runexp.sh? 
