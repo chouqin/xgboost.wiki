@@ -5,6 +5,8 @@ Before running XGboost, we must set three parts of parameters, general parameter
   - which booster to use. 0 means using tree boosters, 1 means using linear boosters. The details about different boosters are described [here](https://github.com/tqchen/xgboost/wiki#boosters). 
 * silent [default=1]
   - 1 means printing running messages, 0 means silent mode.
+* nthread 
+  - number of parallel threads used to run xgboost
 * num_pbuffer [set automatically by xgboost, no need to be set by user]
   - size of prediction buffer, normally set to number of training instances. The buffers are used to save the prediction results of last boosting step. 
 * bst:num_feature [set automatically by xgboost, no need to be set by user]
