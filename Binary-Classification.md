@@ -1,9 +1,7 @@
-### Brief
-XGBoost can be used for binary classification tasks by iteratively generating [boosters](https://github.com/tqchen/xgboost/wiki#boosters) to approach targets. 
-
-### Demo
+### Introduction
 Here we demonstrate how to use XGBoost to accomplish a binary classification task. The path of the binary classification demo is at [demo/binary_classification](../blob/master/demo/binary_classification), and the script runexp.sh can be used to run the demo. Here we use [mushroom dataset](https://archive.ics.uci.edu/ml/datasets/Mushroom) from UCI machine learning repository. 
 
+### Tutorial
 
 First we will transform the dataset into classic [Libsvm](http://www.csie.ntu.edu.tw/~cjlin/libsvm/) format and split the data into training set and test set by running:
 
@@ -55,9 +53,10 @@ eval[test] = "agaricus.txt.test"
 # The path of test data 
 test:data = "agaricus.txt.test"      
 ```
-We use the [tree booster](https://github.com/tqchen/xgboost/wiki/Tree-Booster) and negative log-likehood as objective in our setting. This indicates that we accomplish our task using classic [gradient boosting regression tree](https://statweb.stanford.edu/~jhf/ftp/stobst.pdf)(GBRT), which is a promising method for binary classification.
+We use the [tree booster](https://github.com/tqchen/xgboost/wiki/Tree-Booster) and logistic regression objective in our setting. This indicates that we accomplish our task using classic gradient boosting regression tree(GBRT), which is a promising method for binary classification.
 
-The complete parameter settings and detailed desciptions are [here](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters). For GBRT, we should set three parts of parameters including [general parameters](https://github.com/tqchen/xgboost/wiki/Parameters#general-parameters), [tree booster parameters](https://github.com/tqchen/xgboost/wiki/Parameters#parameter-for-tree-booster) and [binary classification parameters](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters). Except putting the parameters in the configuration file, we can set them by passing them as arguments as blow:
+The parameters shown in the example gives the most common ones that are needed to use xgboost.
+If you are interested in more parameter settings, the complete parameter settings and detailed desciptions are [here](https://github.com/tqchen/xgboost/wiki/Parameters). Besides putting the parameters in the configuration file, we can set them by passing them as arguments as blow:
 
 ```
 ../../xgboost mushroom.conf bst:max_depth=6
@@ -65,15 +64,19 @@ The complete parameter settings and detailed desciptions are [here](https://gith
 This means that the parameter bst:max_depth will be set as 6 rather than 3 in the conf file.
 
 In this example, we use tree booster for gradient boosting. If you would like to use linear booster for regression, you can keep all the parameters except booster_type and the tree booster parameters as below:
-```
+```conf 
 # General Parameters
-booster_type = 1 #choose the linear booster
+# choose the linear booster
+booster_type = 1 
 ...
 
 # Change Tree Booster Parameters into Linear Booster Parameters
-bst:lambda = 0.01 #L2 regularization term on weights, default 0
-bst:alpha = 0.01 #L1 regularization term on weights, default 0
-bst:lambda_bias = 0.01 #L2 regularization term on bias, default 0
+# L2 regularization term on weights, default 0
+bst:lambda = 0.01
+# L1 regularization term on weights, default 0
+bst:alpha = 0.01 
+# L2 regularization term on bias, default 0
+bst:lambda_bias = 0.01 
 
 # Regression Parameters
 ...
@@ -83,11 +86,11 @@ After training, we can use the output model to get the prediction of the test da
 ```
 ../../xgboost mushroom.conf task=pred model_in=0003.model
 ```
-For binary classification, the output predictions are confidence scores. This can be easily changed to binary classification result by thresholding.
+For binary classification, the output predictions are probability confidence scores in [0,1]. This can be easily changed to binary classification result by thresholding.
 
 Finally, XGBoost can display the models in text files and we can scan the model in an easy way:
 ```
 ../../xgboost mushroom.conf task=dump model_in=0003.model name_dump=dump.raw.txt 
 ../../xgboost mushroom.conf task=dump model_in=0003.model fmap=featmap.txt name_dump=dump.nice.txt
 ```
-In this demo, the tree boosters obtained will be printed in dump.raw.txt and dump.nice.txt, and the latter one is easier to understand because of feature mapping.
+In this demo, the tree boosters obtained will be printed in dump.raw.txt and dump.nice.txt, and the latter one is easier to understand because of usage of feature mapping featmap.txt
