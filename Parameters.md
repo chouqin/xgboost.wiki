@@ -27,10 +27,8 @@ Before running XGboost, we must set three parts of parameters, general parameter
 * tree_maker [default=1] 
   - Constructing method to build a tree, different methods may have slight different efficiency, recommend to use default option
   - 0: Old tree maker adapted from SVDFeature, normally not needed
-  - 1: Column major expansion parallel tree maker, this is the most memory efficient one, and fast when target tree is normally balanced
+  - 1: Column major expansion parallel tree maker, this is the most memory efficient one
   - 2: Row major expansion parallel tree maker
-* interact:expand
-* interact:remove
 
 #### Parameter for Linear Booster
 * bst:lambda  
