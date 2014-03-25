@@ -1,13 +1,14 @@
 Before running XGboost, we must set three parts of parameters, general parameters, booster parameters and model parameters. General parameters must be set no matter which boosting model or objective function is chosen for experiments. Booster parameters depends on which booster you have chosen. Model parameters depends on the learning scenario, for example, regression tasks use different parameters with ranking tasks. 
 
 ### General Parameters
-* num_pbuffer
-  - size of prediction buffer, normally set to number of training instances. The buffers are used to save the prediction results of last boosting step. 
-* booster_type 
+* booster_type [default=0]
   - which booster to use. 0 means using tree boosters, 1 means using linear boosters. The details about different boosters are described [here](https://github.com/tqchen/xgboost/wiki#boosters). 
-* silent 
+* silent [default=1]
   - 1 means printing running messages, 0 means silent mode.
-* bst:num_feature 
+
+* num_pbuffer [set automatically by xgboost, no need to be set by user]
+  - size of prediction buffer, normally set to number of training instances. The buffers are used to save the prediction results of last boosting step. 
+* bst:num_feature [set automatically by xgboost, no need to be set by user]
   - feature dimension used in boosting, set to maximum dimension of the feature
 
 ### Booster Parameters
@@ -15,7 +16,7 @@ Before running XGboost, we must set three parts of parameters, general parameter
 #### Parameter for Tree Booster
 * bst:eta [default=0.3] 
   - step size shrinkage used in update to prevents overfitting. After each boosting step, we can directly get the weights of new features. and bst:eta actually shrinkage the feature weights to make the boosting process more conservative. 
-* bst:gamma 
+* bst:gamma [default=1]
   - minimum loss reduction required to make a further partition on a leaf node of the tree. the larger, the more conservative the algorithm will be. 
 * bst:max_depth [default=6] 
   - maximum depth of a tree
@@ -23,7 +24,11 @@ Before running XGboost, we must set three parts of parameters, general parameter
   - minimum sum of instance weight(hessian) allowed in a child. If the tree partition step bring a leaf node with the sum of instance weight less than bst:min_child_weight, the partition will be given up. The smaller, the more conservative the algorithm will be.
 * bst:subsample [default=1] 
   - subsample ratio of the training instance. Setting it to 0.5 means that XGBoost randomly collected half of the data instances to grow trees and this will prevent overfitting.
-* tree_maker [default=1]
+* tree_maker [default=1] 
+  - Constructing method to build a tree, different methods may have slight different efficiency, recommend to use default option
+  - 0: Old tree maker adapted from SVDFeature, normally not needed
+  - 1: Column major expansion parallel tree maker, this is the most memory efficient one, and fast when target tree is normally balanced
+  - 2: Row major expansion parallel tree maker
 * interact:expand
 * interact:remove
 
