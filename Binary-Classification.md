@@ -2,7 +2,10 @@
 XGBoost can be used for binary classification tasks by iteratively generating [boosters](https://github.com/tqchen/xgboost/wiki#boosters) to approach targets. 
 
 ### Demo
-Here we demonstrate how to use XGBoost to accomplish a binary classification task. The path of the binary classification demo is at [demo/binary_classification](../blob/master/demo/binary_classification), and the script runexp.sh can be used to run the demo. Here we use [mushroom dataset](https://archive.ics.uci.edu/ml/datasets/Mushroom) from UCI machine learning repository. We use the [tree booster](https://github.com/tqchen/xgboost/wiki/Tree-Booster) and negative log-likehood as objective in our setting. This indicates that we accomplish our task using classic [gradient boosting regression tree](https://statweb.stanford.edu/~jhf/ftp/stobst.pdf)(GBRT), which is a promising method for binary classification. First we will transform the dataset into classic [Libsvm](http://www.csie.ntu.edu.tw/~cjlin/libsvm/) format and split the data into training set and test set by running:
+Here we demonstrate how to use XGBoost to accomplish a binary classification task. The path of the binary classification demo is at [demo/binary_classification](../blob/master/demo/binary_classification), and the script runexp.sh can be used to run the demo. Here we use [mushroom dataset](https://archive.ics.uci.edu/ml/datasets/Mushroom) from UCI machine learning repository. 
+
+
+First we will transform the dataset into classic [Libsvm](http://www.csie.ntu.edu.tw/~cjlin/libsvm/) format and split the data into training set and test set by running:
 
 ```
 python mapfeat.py
@@ -15,7 +18,7 @@ XGBoost's data format is the same as Libsvm's for running binary classification 
 0 1:2.1 10001:300 10002:400 
 ...
 ```
-Each line represent a single instance, and in the first line '1' is the instance label,'101' and '102' are feature indice, '1.2' and '0.03' are feature values.
+Each line represent a single instance, and in the first line '1' is the instance label,'101' and '102' are feature indices, '1.2' and '0.03' are feature values. In the binary classification case, '1' is used to indicate positive samples, and '0' is used to indicate negative samples. We also support probability values in [0,1] as label, to indicate the probability of the instance being potitive.
 Then we can run the training process:
 ```
 ../../xgboost mushroom.conf
@@ -23,7 +26,7 @@ Then we can run the training process:
 
 mushroom.conf is the configuration for both training and testing. Each line containing the [attribute]=[value] configuration:
 
-```
+```conf
 # General Parameters
 booster_type = 0 #choose the tree booster
 loss_type = 2 #choose negative log-likelihood as loss function for binary classification
@@ -42,6 +45,7 @@ data = "agaricus.txt.train" #The path of training data
 eval[test] = "agaricus.txt.test" #The path of validation data, here [test] sets name of the validation set
 test:data =  "agaricus.txt.test" #The path of test data      
 ```
+We use the [tree booster](https://github.com/tqchen/xgboost/wiki/Tree-Booster) and negative log-likehood as objective in our setting. This indicates that we accomplish our task using classic [gradient boosting regression tree](https://statweb.stanford.edu/~jhf/ftp/stobst.pdf)(GBRT), which is a promising method for binary classification.
 
 The complete parameter settings and detailed desciptions are [here](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters). For GBRT, we should set three parts of parameters including [general parameters](https://github.com/tqchen/xgboost/wiki/Parameters#general-parameters), [tree booster parameters](https://github.com/tqchen/xgboost/wiki/Parameters#parameter-for-tree-booster) and [binary classification parameters](https://github.com/tqchen/xgboost/wiki/Parameters#regression-and-binary-classification-parameters). Except putting the parameters in the configuration file, we can set them by passing them as arguments as blow:
 
