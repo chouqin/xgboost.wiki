@@ -1,7 +1,7 @@
 Before running XGboost, we must set three types of parameters, general parameters, booster parameters and task parameters:
 - General parameters relates to which booster we are using to do boosting, commonly tree or linear model
 - Booster parameters depends on which booster you have chosen
-- Task parameters depends on the learning scenario, for example, regression tasks use different parameters with ranking tasks. 
+- Task parameters depends on the learning scenario, for example, regression tasks may use different parameters with ranking tasks. 
 
 ### General Parameters
 * booster_type [default=0]
