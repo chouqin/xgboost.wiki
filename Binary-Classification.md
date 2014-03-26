@@ -44,7 +44,7 @@ bst:min_child_weight = 1
 # maximum depth of a tree
 bst:max_depth = 3 
 
-# Binary Classification Parameters
+# Task Parameters
 # the number of round for boosting
 num_round = 2
 # 0 means do not save any model except the final round model
