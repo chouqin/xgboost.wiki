@@ -37,7 +37,7 @@ loss_type = 2
 # Tree Booster Parameters
 # step size shrinkage
 bst:eta = 1.0 
-# minimum loss reduction required to make a further partition on a leaf
+# minimum loss reduction required to make a further partition
 bst:gamma = 1.0 
 # minimum sum of instance weight(hessian) allowed in a child
 bst:min_child_weight = 1 
