@@ -5,13 +5,11 @@ Using XGBoost for regression is very similar to using it for binary classificati
 The path of the regression demo is at [demo/regression](../blob/master/demo/regression). The dataset we used is the [computer hardware dataset from UCI repository](https://archive.ics.uci.edu/ml/datasets/Computer+Hardware). The demo for regression is almost the same as the binary classification demo, except a little difference in general parameter:
 ```
 # General parameter
-# loss_type=1 means we use logistic regression, can also use 0: linear regression
-loss_type=1 
+# this is the only difference with classification, use 0: linear regression
+# when labels are in [0,1] we can also use 1: logistic regression
+loss_type = 0
 ...
-# Tree Booster Parameters
-...
-# Regression Parameters
-...
+
 ```
 
-The input format is same as binary classification, except that the label is now the target regression values. When we use loss_type=1 logistic regression, the label needed to be pre-scaled into [0,1].
+The input format is same as binary classification, except that the label is now the target regression values. We use linear regression here, if we want use loss_type=1 logistic regression, the label needed to be pre-scaled into [0,1].
