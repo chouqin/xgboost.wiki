@@ -107,7 +107,7 @@ Format of ```featmap.txt: <featureid> <featurename> <q or i or int>\n ```:
   - q means this feature is a quantitative value, such as age, time, can be missing
   - int means this feature is integer value (when int is hinted, the decision boundary will be integer)
 
-### Monitoring Progress
+#### Monitoring Progress
 When you run training we can find there are messages displayed on screen
 ```
 build GBRT with 6513 instances
@@ -148,14 +148,14 @@ xgboost also support monitoring multiple metrics, suppose we also want to monito
 ### Saving Progress Models
 If you want to save model every two round, simply set save_period=2. You will find 0002.model in the current folder. If you want to change the output folder of models, add model_dir=foldername. By default xgboost saves the model of last round.
 
-### Continue from Existing Model
+#### Continue from Existing Model
 If you want to continue boosting from existing model, say 0002.model, use
 ```
 ../../xgboost mushroom.conf model_in=0002.model num_round=2 model_out=continue.model
 ```
 xgboost will load from 0002.model continue boosting for 2 rounds, and save output to continue.model. However, beware that the training and evaluation data specified in mushroom.conf should not change when you use this function.
 
-### Additional Notes
+#### Additional Notes
 * Use multi-threading: if your machine support OpenMP, xgboost is naturally multi-threaded, to set number of parallel running threads to 10, add ```nthread=10``` to your configure
 * What are ```agaricus.txt.test.buffer``` and ```agaricus.txt.train.buffer``` generated during runexp.sh? 
   - By default xgboost will automatically generate a binary format buffer of input data, with suffix ```buffer```. When next time you run xgboost, it detects if ```agaricus.txt.test.buffer``` exists, and automatically loads from binary buffer if possible, this can speedup training process when you do training many times. You can disable it by setting ```use_buffer=0```.
