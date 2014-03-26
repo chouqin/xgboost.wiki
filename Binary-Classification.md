@@ -45,7 +45,7 @@ bst:min_child_weight = 1
 bst:max_depth = 3 
 
 # Task Parameters
-# the number of round for boosting
+# the number of round to do boosting
 num_round = 2
 # 0 means do not save any model except the final round model
 save_period = 0 
