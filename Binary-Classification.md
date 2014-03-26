@@ -99,13 +99,11 @@ Finally, XGBoost can display the models in text files and we can scan the model 
 ```
 In this demo, the tree boosters obtained will be printed in dump.raw.txt and dump.nice.txt, and the latter one is easier to understand because of usage of feature mapping featmap.txt
 
-Format of ```featmap.txt: <featureid> <featurename> <q or i or int or float>\n ```:
+Format of ```featmap.txt: <featureid> <featurename> <q or i or int>\n ```:
   - Feature id must be from 0 to number of features, in sorted order.
   - i means this feature is binary indicator feature
   - q means this feature is a quantitative value, such as age, time, can be missing
-  - int means this feature is a integer value (when int is hinted, the decision boundary will be integer)
-  - float means this feature is a float value
-  - missing direction will not be printed for float and int
+  - int means this feature is integer value (when int is hinted, the decision boundary will be integer)
 
 ### Monitoring Progress
 When you run training we can find there are messages displayed on screen
