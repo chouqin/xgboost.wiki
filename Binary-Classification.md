@@ -85,18 +85,20 @@ bst:lambda_bias = 0.01
 ...
 ```
 
-#### Get Predictions and Dump Model
+#### Get Predictions 
 After training, we can use the output model to get the prediction of the test data:
 ```
 ../../xgboost mushroom.conf task=pred model_in=0003.model
 ```
-For binary classification, the output predictions are probability confidence scores in [0,1]. This can be easily changed to binary classification result by thresholding.
+For binary classification, the output predictions are probability confidence scores in [0,1], corresponds to the probability of the label to be positive.
 
-Finally, XGBoost can display the models in text files and we can scan the model in an easy way:
+#### Dump Model
+This is a preliminary feature, so far only tree model support text dump. XGBoost can display the tree models in text files and we can scan the model in an easy way:
 ```
 ../../xgboost mushroom.conf task=dump model_in=0003.model name_dump=dump.raw.txt 
 ../../xgboost mushroom.conf task=dump model_in=0003.model fmap=featmap.txt name_dump=dump.nice.txt
 ```
+
 In this demo, the tree boosters obtained will be printed in dump.raw.txt and dump.nice.txt, and the latter one is easier to understand because of usage of feature mapping featmap.txt
 
 Format of ```featmap.txt: <featureid> <featurename> <q or i or int>\n ```:
@@ -162,4 +164,4 @@ xgboost will load from 0002.model continue boosting for 2 rounds, and save outpu
   - xgboost allows feature index starts from 0
   - for binary classification, the label is 1 for positive, 0 for negative, instead of +1,-1
   - the feature indices in each line *do not* need to be sorted
-* Dump trees into text format: so far only tree model support text dump, you will need featmap.txt for nice dump
+
