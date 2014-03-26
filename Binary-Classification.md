@@ -99,6 +99,14 @@ Finally, XGBoost can display the models in text files and we can scan the model 
 ```
 In this demo, the tree boosters obtained will be printed in dump.raw.txt and dump.nice.txt, and the latter one is easier to understand because of usage of feature mapping featmap.txt
 
+Format of ```featmap.txt: <featureid> <featurename> <q or i or int or float>\n ```:
+  - Feature id must be from 0 to number of features, in sorted order.
+  - i means this feature is binary indicator feature
+  - q means this feature is a quantitative value, such as age, time, can be missing
+  - int means this feature is a integer value (when int is hinted, the decision boundary will be integer)
+  - float means this feature is a float value
+  - missing direction will not be printed for float and int
+
 ### Monitoring Progress
 When you run training we can find there are messages displayed on screen
 ```
@@ -157,4 +165,3 @@ xgboost will load from 0002.model continue boosting for 2 rounds, and save outpu
   - for binary classification, the label is 1 for positive, 0 for negative, instead of +1,-1
   - the feature indices in each line *do not* need to be sorted
 * Dump trees into text format: so far only tree model support text dump, you will need featmap.txt for nice dump
-  - Format of ```featmap.txt: <featureid> <featurename> <q or i>\n ```. q means this feature is a quantitative value, such as age, time. i means this feature is binary indicator feature. Feature id must be from 0 to number of features, in sorted order.
