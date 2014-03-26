@@ -4,7 +4,6 @@ This is the quick start tutorial for xgboost. Here we demonstrate how to use XGB
 The path of the binary classification demo is at [demo/binary_classification](../blob/master/demo/binary_classification), and the script runexp.sh can be used to run the demo. Here we use [mushroom dataset](https://archive.ics.uci.edu/ml/datasets/Mushroom) from UCI machine learning repository. 
 
 ### Tutorial
-
 #### Generate Input Data
 First we will transform the dataset into classic [LibSVM](http://www.csie.ntu.edu.tw/~cjlin/libsvm/) format and split the data into training set and test set by running:
 
