@@ -20,7 +20,7 @@ Before running XGboost, we must set three types of parameters, general parameter
 #### Parameter for Tree Booster
 * bst:eta [default=0.3] 
   - step size shrinkage used in update to prevents overfitting. After each boosting step, we can directly get the weights of new features. and bst:eta actually shrinkage the feature weights to make the boosting process more conservative. 
-* bst:gamma [default=1]
+* bst:gamma 
   - minimum loss reduction required to make a further partition on a leaf node of the tree. the larger, the more conservative the algorithm will be. 
 * bst:max_depth [default=6] 
   - maximum depth of a tree
@@ -28,7 +28,7 @@ Before running XGboost, we must set three types of parameters, general parameter
   - minimum sum of instance weight(hessian) allowed in a child. If the tree partition step bring a leaf node with the sum of instance weight less than bst:min_child_weight, the partition will be given up. The smaller, the more conservative the algorithm will be.
 * bst:subsample [default=1] 
   - subsample ratio of the training instance. Setting it to 0.5 means that XGBoost randomly collected half of the data instances to grow trees and this will prevent overfitting.
-* tree_maker [default=1] 
+* bst:tree_maker [default=1] 
   - Constructing method to build a tree, different methods may have slight different efficiency, recommend to use default option
   - 0: Old tree maker adapted from SVDFeature, normally not needed
   - 1: Column major expansion parallel tree maker, this is the most memory efficient one
@@ -51,7 +51,7 @@ Before running XGboost, we must set three types of parameters, general parameter
 * test:data  
   - The path of test data to do prediction
 * base_score [ default=0.5 ]
-  - the initial prediction score of all instances
+  - the initial prediction score of all instances, global bias
 * loss_type [ default=0 ] options: 0 linear regression, 1 logistic regression, 2 logistic binary classification
   - the loss type for regression and binary classification tasks. 0 means using identity transformation on linear combination and square loss, 1 means using logistic transformation and negative log-likehood loss, 2 use the same setting as 1, but is for binary classification scenario. 
 * eval_metric [ default according to loss type ] options: rmse, error
@@ -63,11 +63,14 @@ Before running XGboost, we must set three types of parameters, general parameter
 * save_period [default=0] 
  - the period to save the model, setting save_period=10 means that for every 10 rounds XGBoost will save the model, setting it to 0 means not save any model during training.
 * task [default=train] options: train, pred, eval, dump
-  - The name of the task, train for training using data, pred for making prediction from test:data, eval for evaluating statistics, dump for dump the learned model into text format(preliminary)
+  - train: training using data
+  - pred: making prediction for test:data
+  - eval: for evaluating statistics specified by eval[name]=filenam
+  - dump: for dump the learned model into text format(preliminary)
 * model_in [default=NULL]
   - path to input model, needed for test, eval, dump, if it is specified in training, xgboost will continue training from the input model
 * model_out [default=NULL]
-  - path to output model after training finishes, if not specified, will output like 0003.model where 0003 is round number.
+  - path to output model after training finishes, if not specified, will output like 0003.model where 0003 is number of rounds to do boosting.
 * model_dir [default=models]
   - The output directory of the saved models during training
 * fmap  
@@ -75,4 +78,4 @@ Before running XGboost, we must set three types of parameters, general parameter
 * name_dump [default=dump.txt] 
   - name of model dump file
 * name_pred [default=pred.txt]
-  - name of prediction file, used in test mode
+  - name of prediction file, used in pred mode
