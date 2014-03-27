@@ -20,7 +20,7 @@ First we will transform the dataset into classic LibSVM format and split the dat
 python mapfeat.py
 python mknfold.py agaricus.txt 1
 ```
-Then two files, 'agaricus.txt.train' and 'agaricus.txt.test' will be used as training set and test set.
+The two files, 'agaricus.txt.train' and 'agaricus.txt.test' will be used as training set and test set.
 
 #### Training 
 Then we can run the training process:
