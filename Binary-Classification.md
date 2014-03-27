@@ -5,14 +5,14 @@ The path of the binary classification demo is at [demo/binary_classification](..
 
 ### Tutorial
 #### Generate Input Data
-First we will transform the dataset into classic [LibSVM](http://www.csie.ntu.edu.tw/~cjlin/libsvm/) format and split the data into training set and test set by running:
+First we will transform the dataset into classic LibSVM format and split the data into training set and test set by running:
 
 ```
 python mapfeat.py
 python mknfold.py agaricus.txt 1
 ```
 Then two files, 'agaricus.txt.train' and 'agaricus.txt.test' will be generated as training set and test set.
-XGBoost's data format is the same as Libsvm's for running binary classification for convenience, and an example of data is below:
+An example of faked input data is below:
 ```
 1 101:1.2 102:0.03
 0 1:2.1 10001:300 10002:400 
