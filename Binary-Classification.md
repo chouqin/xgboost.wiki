@@ -65,7 +65,7 @@ If you are interested in more parameter settings, the complete parameter setting
 ```
 ../../xgboost mushroom.conf bst:max_depth=6
 ```
-This means that the parameter bst:max_depth will be set as 6 rather than 3 in the conf file. When you use command line, make sure bst:max_depth=6 is passed in as single argument, i.e. do not contain space in the command.
+This means that the parameter bst:max_depth will be set as 6 rather than 3 in the conf file. When you use command line, make sure bst:max_depth=6 is passed in as single argument, i.e. do not contain space in the argument.
 
 In this example, we use tree booster for gradient boosting. If you would like to use linear booster for regression, you can keep all the parameters except booster_type and the tree booster parameters as below:
 ```conf 
