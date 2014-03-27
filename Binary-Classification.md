@@ -18,7 +18,7 @@ An example of faked input data is below:
 0 1:2.1 10001:300 10002:400 
 ...
 ```
-Each line represent a single instance, and in the first line '1' is the instance label,'101' and '102' are feature indices, '1.2' and '0.03' are feature values. In the binary classification case, '1' is used to indicate positive samples, and '0' is used to indicate negative samples. We also support probability values in [0,1] as label, to indicate the probability of the instance being potitive.
+Each line represent a single instance, and in the first line '1' is the instance label,'101' and '102' are feature indices, '1.2' and '0.03' are feature values. In the binary classification case, '1' is used to indicate positive samples, and '0' is used to indicate negative samples. We also support probability values in [0,1] as label, to indicate the probability of the instance being positive.
 
 #### Training 
 Then we can run the training process:
@@ -65,7 +65,7 @@ If you are interested in more parameter settings, the complete parameter setting
 ```
 ../../xgboost mushroom.conf bst:max_depth=6
 ```
-This means that the parameter bst:max_depth will be set as 6 rather than 3 in the conf file.
+This means that the parameter bst:max_depth will be set as 6 rather than 3 in the conf file. When you use command line, make sure bst:max_depth=6 is passed in as single argument, i.e. do not contain space in the command.
 
 In this example, we use tree booster for gradient boosting. If you would like to use linear booster for regression, you can keep all the parameters except booster_type and the tree booster parameters as below:
 ```conf 
