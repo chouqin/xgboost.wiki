@@ -5,13 +5,7 @@ The path of the binary classification demo is at [demo/binary_classification](..
 
 ### Tutorial
 #### Generate Input Data
-First we will transform the dataset into classic LibSVM format and split the data into training set and test set by running:
-
-```
-python mapfeat.py
-python mknfold.py agaricus.txt 1
-```
-Then two files, 'agaricus.txt.train' and 'agaricus.txt.test' will be generated as training set and test set.
+XGBoost takes LibSVM format. An example of faked input data is below:
 An example of faked input data is below:
 ```
 1 101:1.2 102:0.03
@@ -19,6 +13,14 @@ An example of faked input data is below:
 ...
 ```
 Each line represent a single instance, and in the first line '1' is the instance label,'101' and '102' are feature indices, '1.2' and '0.03' are feature values. In the binary classification case, '1' is used to indicate positive samples, and '0' is used to indicate negative samples. We also support probability values in [0,1] as label, to indicate the probability of the instance being positive.
+
+
+First we will transform the dataset into classic LibSVM format and split the data into training set and test set by running:
+```
+python mapfeat.py
+python mknfold.py agaricus.txt 1
+```
+Then two files, 'agaricus.txt.train' and 'agaricus.txt.test' will be used as training set and test set.
 
 #### Training 
 Then we can run the training process:
@@ -165,4 +167,3 @@ xgboost will load from 0002.model continue boosting for 2 rounds, and save outpu
   - xgboost allows feature index starts from 0
   - for binary classification, the label is 1 for positive, 0 for negative, instead of +1,-1
   - the feature indices in each line *do not* need to be sorted
-
