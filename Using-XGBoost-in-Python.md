@@ -1,11 +1,11 @@
 #### Introduction
 This page will introduce XGBoost Python module, including:
 * [Building and Import](#building-and-import)
-* [Data Interface]()
-* [Setting Parameters]()
-* [Train Model]()
-* [Prediction]()
-
+* [Data Interface](#data-interface)
+* [Setting Parameters](#setting-parameters)
+* [Train Model](#training-model)
+* [Prediction](#prediction)
+A [walk through python example](https://github.com/tqchen/xgboost/blob/dev/python/example/demo.py) for UCI Mushroom dataset is provided.
 =
 #### Building and Import
 To use XGBoost Python interface, you need to build essential lib first. Building is easy:
