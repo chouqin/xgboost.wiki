@@ -44,7 +44,7 @@ Before running XGboost, we must set three types of parameters, general parameter
 
 ### Task Parameters 
 #### Regression and Binary Classification Parameters 
-* objective
+* objective [ default=reg ]
  - specify the learning task and the corresponding learning objective, and the objective options are below:
  - reg: set XGBoost to do regression task, and we can set loss_type param to choose logistic regression or linear regression
  - softmax: set XGBoost to do multiclass classification using the softmax objective
