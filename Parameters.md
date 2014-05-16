@@ -44,6 +44,10 @@ Before running XGboost, we must set three types of parameters, general parameter
 
 ### Task Parameters 
 #### Regression and Binary Classification Parameters 
+* objective
+ - specify the learning task and the corresponding learning objective, and the objective options are below:
+1. 
+2. 
 * num_round 
  - the number of round for boosting.
 * data 
