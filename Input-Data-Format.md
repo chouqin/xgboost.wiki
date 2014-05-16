@@ -24,6 +24,7 @@ While configuration, you do not have to indicate the path of the group file. If 
 ## Instance Weight File
 XGBoost supports providing each instance an weight to differentiate the importance of instances. For example, if we provide an instance weight file for the "train.txt" file in the example as below:
 ```
+#train.svm.weight
 1
 0.5
 0.5
