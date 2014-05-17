@@ -25,5 +25,5 @@ The project have three layers, the listed files are commented headers that are u
 * Booster ensemble base class: [booster/xgboost_gbmbase.h](../blob/master/booster/xgboost_gbmbase.h)
    * Provides a base class that provides useful code for booster ensemble, provides the buffering scheme.
    * Use this class to create customized learner with self-defined loss function. Take class GBMBase, use Predict to get predictions and calculate gradient and second order gradient, put the statistics back to DoBoost to update the model.
-* Booster task wrappers: [regression](../blob/master/regression), rank(TODO)
+* Booster task wrappers: regression, rank(beta)
    * Provides direct wrapper to do specific learning tasks
