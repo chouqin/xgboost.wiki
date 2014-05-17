@@ -5,9 +5,9 @@ Using XGBoost for regression is very similar to using it for binary classificati
 The path of the regression demo is at [demo/regression](../blob/master/demo/regression). The dataset we used is the [computer hardware dataset from UCI repository](https://archive.ics.uci.edu/ml/datasets/Computer+Hardware). The demo for regression is almost the same as the [binary classification demo](https://github.com/tqchen/xgboost/wiki/Binary-Classification), except a little difference in general parameter:
 ```
 # General parameter
-# this is the only difference with classification, use 0: linear regression
-# when labels are in [0,1] we can also use 1: logistic regression
-loss_type = 0
+# this is the only difference with classification, use reg:linear to do linear classification
+# when labels are in [0,1] we can also use reg:logistic
+objective = reg:linear
 ...
 
 ```
