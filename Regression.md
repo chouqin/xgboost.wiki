@@ -12,4 +12,4 @@ objective = reg:linear
 
 ```
 
-The input format is same as binary classification, except that the label is now the target regression values. We use linear regression here, if we want use loss_type=1 logistic regression, the label needed to be pre-scaled into [0,1].
+The input format is same as binary classification, except that the label is now the target regression values. We use linear regression here, if we want use objective = reg:logistic logistic regression, the label needed to be pre-scaled into [0,1].
