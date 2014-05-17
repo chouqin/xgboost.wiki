@@ -60,10 +60,8 @@ Before running XGboost, we must set three types of parameters, general parameter
   - The path of test data to do prediction
 * base_score [ default=0.5 ]
   - the initial prediction score of all instances, global bias
-* loss_type [ default=0 ] options: 0 linear regression, 1 logistic regression, 2 logistic binary classification
-  - the loss type for regression and binary classification tasks. 0 means using identity transformation on linear combination and square loss, 1 means using logistic transformation and negative log-likehood loss, 2 use the same setting as 1, but is for binary classification scenario. 
-* eval_metric [ default according to loss type ] options: rmse, error
-  - evaluation metrics for validation data, options: rmse, error, an initial metric will be assigned according to loss_type( rmse for regression, and error for classification )
+* eval_metric [ default according to objective ] options: rmse, error
+  - evaluation metrics for validation data, options: rmse, error, an initial metric will be assigned according to objective( rmse for regression, and error for classification )
 * use_buffer [ default=1 ]
  -  whether create binary buffer for text input, this normally will speedup loading when do training repeatively 
 * seed [ default=0 ]
