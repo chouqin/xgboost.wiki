@@ -5,6 +5,7 @@ This page will introduce XGBoost Python module, including:
 * [Setting Parameters](#setting-parameters)
 * [Train Model](#training-model)
 * [Prediction](#prediction)
+
 A [walk through python example](https://github.com/tqchen/xgboost/blob/dev/python/example/demo.py) for UCI Mushroom dataset is provided.
 
 =
