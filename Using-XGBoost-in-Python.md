@@ -6,6 +6,7 @@ This page will introduce XGBoost Python module, including:
 * [Train Model](#training-model)
 * [Prediction](#prediction)
 A [walk through python example](https://github.com/tqchen/xgboost/blob/dev/python/example/demo.py) for UCI Mushroom dataset is provided.
+
 =
 #### Building and Import
 To use XGBoost Python interface, you need to build essential lib first. Building is easy:
@@ -64,7 +65,7 @@ dtrain = xgb.DMatrix( data, label=label, missing = -999.0, weight=w)
 XGBoost use list of pair to save [parameters](https://github.com/tqchen/xgboost/wiki/Parameters). Eg
 * Booster parameters 
 ```python
-param = {'bst:max_depth':2, 'bst:eta':1, 'silent':1, 'loss_type':2 }
+param = {'bst:max_depth':2, 'bst:eta':1, 'silent':1, 'objective':'binary:logistic' }
 param['nthread'] = 4
 plst = param.items()
 plst += [('eval_metric', 'auc')] # Multiple evals can be handled in this way
