@@ -5,6 +5,7 @@ XGBoost (short for eXtreme Gradient Boosting) is an efficient general purpose gr
 * [Binary Classification](https://github.com/tqchen/xgboost/wiki/Binary-Classification) (**read this for quick start**)
 * [Regression](https://github.com/tqchen/xgboost/wiki/Regression)
 * [Ranking](https://github.com/tqchen/xgboost/wiki/Ranking)
+
 ## Informations
 * [Input Data Format](https://github.com/tqchen/xgboost/wiki/Input-Data-Format)
 * [Python Interface](https://github.com/tqchen/xgboost/wiki/Using-XGBoost-in-Python)
