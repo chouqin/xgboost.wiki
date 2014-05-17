@@ -4,10 +4,11 @@ XGBoost supports accomplishing ranking tasks. In ranking scenario, data are ofte
 Please refer to [rank demo](https://github.com/tqchen/xgboost/tree/master/demo/rank) for example
 
 ### Parameters
-For using different ranking objectives, user need to specify the objectives
+The configuration setting is similar to the regression and binary classification setting,except user need to specify the objectives:
 
 ```
 ...
 objective="rank:pairwise"
 ...
 ```
+For more usage details please refer to the [binary classification demo](https://github.com/tqchen/xgboost/wiki/Binary-Classification), 
