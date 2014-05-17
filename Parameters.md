@@ -43,7 +43,6 @@ Before running XGboost, we must set three types of parameters, general parameter
   - L2 regularization term on bias, default 0(no L1 reg on bias because it is not important)
 
 ### Task Parameters 
-#### Regression and Binary Classification Parameters 
 * objective [ default=reg:linear ]
  - specify the learning task and the corresponding learning objective, and the objective options are below:
  - reg:linear linear regression
