@@ -44,14 +44,14 @@ Before running XGboost, we must set three types of parameters, general parameter
 
 ### Task Parameters 
 #### Regression and Binary Classification Parameters 
-* objective [ default=reg ]
+* objective [ default=reg:linear ]
  - specify the learning task and the corresponding learning objective, and the objective options are below:
- - reg: set XGBoost to do regression task, and we can set loss_type param to choose logistic regression or linear regression
- - softmax: set XGBoost to do multiclass classification using the softmax objective
- - rank:pairwise: set XGBoost to do ranking task by minimizing the pairwise loss
- - rank:map: set XGBoost to do ranking task by maximizing [mean average precision](http://en.wikipedia.org/wiki/Mean_average_precision#Mean_average_precision) evaluation
- - rank:ndcg: set XGBoost to do ranking task by maximizing [ndcg](http://en.wikipedia.org/wiki/NDCG) evaluation
- - rank:softmax:
+ - reg:linear linear regression
+ - reg:logistic logistic regression
+ - binary:logistic logistic regression for binary classification, output probability
+ - binary:logitraw logistic regression for binary classification, output score before logistic transformation
+ - multi:softmax set XGBoost to do multiclass classification using the softmax objective, you also need to set num_class(number of classes)
+ - rank:pairwise set XGBoost to do ranking task by minimizing the pairwise loss
 * num_round 
  - the number of round for boosting.
 * data 
