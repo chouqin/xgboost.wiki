@@ -18,6 +18,12 @@ XGBoost (short for eXtreme Gradient Boosting) is an efficient general purpose gr
 ## Parameter Setting
 * Detailed parameter settings are provided in [Parameters](https://github.com/tqchen/xgboost/wiki/Parameters)
 
+## Compile XGBoost
+* To compile, simply type make
+* In clang(common in Mac machines), you may get an error called -lgomp is not found. This is because your compiler does not have openmp support(while linker seems to disagree..)
+   - You can simply remove -fopenmp flag in Makefile, this will give you single thread version of xgboost
+   - You can also try to update your compiler to get OpenMP support
+
 ## Project Layout
 The project have three layers, the listed files are commented headers that are useful to use code these layers.
 * Booster core interface: [booster/xgboost.h](../blob/master/booster/xgboost.h), [booster/xgboost_data.h](../blob/master/booster/xgboost_data.h). 
