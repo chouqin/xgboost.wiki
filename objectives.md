@@ -1,3 +1,0 @@
-###Regression
-###Binary Classification
-###Ranking
