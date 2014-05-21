@@ -98,12 +98,6 @@ bst.dump_model('dump.raw.txt')
 # dump model with feature map
 bst.dump_model('dump.raw.txt','featmap.txt')
 ```
-* Interact Mode
-You can update parameter of the model train again
-```python
-bst.set_param('bst:interact:expand',4)
-bst.update_interact( dtrain, 'update', 0)
-```
 * Loading model
 After you save your model, you can load model file at anytime by using
 ```python
