@@ -28,8 +28,6 @@ Before running XGboost, we must set three types of parameters, general parameter
   - minimum sum of instance weight(hessian) needed in a child. If the tree partition step results in a leaf node with the sum of instance weight less than bst:min_child_weight, then the building process will give up further partitioning. In linear regression mode, this simply corresponds to minimum number of instances needed to be in each node. The larger, the more conservative the algorithm will be.
 * bst:subsample [default=1] 
   - subsample ratio of the training instance. Setting it to 0.5 means that XGBoost randomly collected half of the data instances to grow trees and this will prevent overfitting.
-* bst:colsample_bytree [default=1]
-  - subsample ratio of the features while building a tree booster. Setting it to 0.5 means that XGBoost randomly collected half of the features to grow a tree in each iteration and this will prevent overfitting
 * bst:tree_maker [default=1] 
   - Constructing method to build a tree, different methods may have slight different efficiency, recommend to use default option
   - 0: Old tree maker adapted from SVDFeature, normally not needed
