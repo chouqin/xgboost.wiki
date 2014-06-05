@@ -1,7 +1,8 @@
 ## Basic Input Format
 As we have mentioned, XGBoost takes LibSVM format. For training or predicting, XGBoost takes an instance file with the format as below:
+
+train.txt
 ```
-#train.txt
 1 101:1.2 102:0.03
 0 1:2.1 10001:300 10002:400 
 0 0:1.3 1:0.3
@@ -13,8 +14,9 @@ Each line represent a single instance, and in the first line '1' is the instance
 ## Group Input Format
 As XGBoost supports accomplishing [ranking task](https://github.com/tqchen/xgboost/wiki/Ranking), we support the group input format. In ranking task, instances are categorized into different groups in real world scenarios, for example, in the learning to rank web pages scenario, the web page instances are grouped by their queries. Except the instance file mentioned in the The group input format, XGBoost need an file indicating the group information. For example, if the instance file is the "train.txt" shown above,
 and the group file is as below:
+
+train.txt.group
 ```
-#train.txt.group
 2
 3
 ```
@@ -23,8 +25,9 @@ While configuration, you do not have to indicate the path of the group file. If 
 
 ## Instance Weight File
 XGBoost supports providing each instance an weight to differentiate the importance of instances. For example, if we provide an instance weight file for the "train.txt" file in the example as below:
+
+train.svm.weight
 ```
-#train.svm.weight
 1
 0.5
 0.5
