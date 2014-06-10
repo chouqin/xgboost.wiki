@@ -59,8 +59,18 @@ Before running XGboost, we must set three types of parameters, general parameter
   - The path of test data to do prediction
 * base_score [ default=0.5 ]
   - the initial prediction score of all instances, global bias
-* eval_metric [ default according to objective ] options: rmse, error
-  - evaluation metrics for validation data, options: rmse, error, an initial metric will be assigned according to objective( rmse for regression, and error for classification )
+* eval_metric [ default according to objective ] 
+  - evaluation metrics for validation data, a default metric will be assigned according to objective( rmse for regression, and error for classification, mean average precision for ranking )
+  - The choices are listed below:
+  - "rmse": [root mean square error](http://en.wikipedia.org/wiki/Root_mean_square_error)
+  - "negllik": negative [log-likelihood](http://en.wikipedia.org/wiki/Log-likelihood)
+  - "error": Binary classification error rate. It is calculated as #(wrong cases)/#(all cases). For the predictions, the evaluation will regard the instances with prediction value larger than 0.5 as positive instances, and the others as negative instances.
+  - "merror": Multiclass classification error rate. It is calculated as #(wrong cases)/#(all cases).
+  - "auc": [Area under the curve](http://en.wikipedia.org/wiki/Receiver_operating_characteristic#Area_under_curve) for ranking evaluation.
+  - "ndcg":[Normalized Discounted Cumulative Gain](http://en.wikipedia.org/wiki/NDCG) 
+  - "map":[Mean average precision](http://en.wikipedia.org/wiki/Mean_average_precision#Mean_average_precision)
+  - "ndcg@n","map@n": n can be assigned as an integer to cut off the top positions in the lists for evaluation.
+  - "ndcg-","map-","ndcg@n-","map@n-": In XGBoost, NDCG and MAP will evaluate the score of a list without any positive samples as 1. By adding "-" in the evaluation metric XGBoost will evaluate these score as 0 to be consistent under some conditions.
 * use_buffer [ default=1 ]
  -  whether create binary buffer for text input, this normally will speedup loading when do training repeatively 
 * seed [ default=0 ]
