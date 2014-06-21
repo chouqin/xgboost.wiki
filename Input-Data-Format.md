@@ -26,7 +26,7 @@ While configuration, you do not have to indicate the path of the group file. If 
 ## Instance Weight File
 XGBoost supports providing each instance an weight to differentiate the importance of instances. For example, if we provide an instance weight file for the "train.txt" file in the example as below:
 
-train.svm.weight
+train.txt.weight
 ```
 1
 0.5
@@ -35,4 +35,4 @@ train.svm.weight
 0.5
 ```
 It means that XGBoost will emphasize more on the first and fourth instance， that is to say positive instances while training.
-The configuration is similar to configuring the group information. If the instance file name is "xxx", XGBoost will check whether there is a file named "xxx.svm.weight" in the same directory and if there is, will use the weights while training models.
+The configuration is similar to configuring the group information. If the instance file name is "xxx", XGBoost will check whether there is a file named "xxx.weight" in the same directory and if there is, will use the weights while training models. Weights will be included into an "xxx.buffer" file that is created by XGBoost automatically. If you want to update the weights, you need to delete the "xxx.buffer" file prior to launching XGBoost. 
