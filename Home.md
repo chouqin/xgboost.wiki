@@ -11,8 +11,8 @@ XGBoost (short for eXtreme Gradient Boosting) is an efficient general purpose gr
 * [Input Data Format](https://github.com/tqchen/xgboost/wiki/Input-Data-Format)
 * [Python Interface](https://github.com/tqchen/xgboost/wiki/Using-XGBoost-in-Python)
 
-### Questions about the toolkit
-If you have questions, suggestions, fire an [issue](https://github.com/tqchen/xgboost/issues?q=is%3Aissue+label%3Aenhancement)
+### Questions
+If you have questions, suggestions, fire an [issue](https://github.com/tqchen/xgboost/issues?q=is%3Aissue+label%3Aquestion)
 
 ## Boosters
 * [Tree Booster](https://github.com/tqchen/xgboost/wiki/Boosters#tree-booster)
