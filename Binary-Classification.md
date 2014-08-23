@@ -32,8 +32,8 @@ mushroom.conf is the configuration for both training and testing. Each line cont
 
 ```conf
 # General Parameters, see comment for each definition
-# choose the tree booster, 0: tree, 1: linear
-booster_type = 0 
+# can be gbtree or gblinear
+booster = gbtree 
 # choose logistic regression loss function for binary classification
 objective = binary:logistic
 
@@ -69,11 +69,11 @@ If you are interested in more parameter settings, the complete parameter setting
 ```
 This means that the parameter bst:max_depth will be set as 6 rather than 3 in the conf file. When you use command line, make sure bst:max_depth=6 is passed in as single argument, i.e. do not contain space in the argument. When a parameter setting is provided in both command line input and  the config file, the command line setting will override the setting in config file.
 
-In this example, we use tree booster for gradient boosting. If you would like to use linear booster for regression, you can keep all the parameters except booster_type and the tree booster parameters as below:
+In this example, we use tree booster for gradient boosting. If you would like to use linear booster for regression, you can keep all the parameters except booster and the tree booster parameters as below:
 ```conf 
 # General Parameters
 # choose the linear booster
-booster_type = 1 
+booster = gblinear
 ...
 
 # Change Tree Booster Parameters into Linear Booster Parameters
@@ -113,12 +113,10 @@ Format of ```featmap.txt: <featureid> <featurename> <q or i or int>\n ```:
 #### Monitoring Progress
 When you run training we can find there are messages displayed on screen
 ```
-build GBRT with 6513 instances
 tree train end, 1 roots, 12 extra nodes, 0 pruned nodes ,max_depth=3
 [0]	test-error:0.016139
 boosting round 1, 0 sec elapsed
 
-build GBRT with 6513 instances
 tree train end, 1 roots, 10 extra nodes, 0 pruned nodes ,max_depth=3
 [1]	test-error:0.000000
 ```
