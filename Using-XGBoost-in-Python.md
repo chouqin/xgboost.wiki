@@ -32,7 +32,7 @@ XGBoost python module is able to loading from libsvm txt format file, Numpy 2D a
 * To load libsvm text format file and XGBoost binary file into ```DMatrix```, the usage is like
 ```python
 dtrain = xgb.DMatrix('train.svm.txt')
-dtest = xgb.DMatrix('test.svm.bin')
+dtest = xgb.DMatrix('test.svm.buffer')
 ```
 * To load numpy array into ```DMatrix```, the usage is like
 ```python
@@ -48,7 +48,7 @@ dtrain = xgb.DMatrix( csr )
 * Saving ```DMatrix``` into XGBoost binary file will make loading faster in next time. The usage is like:
 ```python
 dtrain = xgb.DMatrix('train.svm.txt')
-dtrain.save_binary("train.bin")
+dtrain.save_binary("train.buffer")
 ``` 
 * To handle missing value in ```DMatrix```, you can initialize the ```DMatrix``` like:
 ```python
@@ -103,21 +103,6 @@ After you save your model, you can load model file at anytime by using
 ```python
 bst = xgb.Booster({'nthread':4}) #init model
 bst.load_model("model.bin") # load data
-```
-* Using Self Defined Objective Function
-You can define your own customized objective function in python. eg:
-```python
-def logregobj( preds, dtrain ):
-    labels = dtrain.get_label()
-    grad = preds - labels
-    hess = preds * (1.0-preds)
-    return grad, hess
-```
-Then train the model:
-```python
-bst = xgb.train( param, dtrain, num_round, evallist, logregobj )
-```
-
 
 =
 #### Prediction
