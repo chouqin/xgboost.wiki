@@ -91,3 +91,5 @@ Before running XGboost, we must set three types of parameters, general parameter
   - name of model dump file
 * name_pred [default=pred.txt]
   - name of prediction file, used in pred mode
+* pred_margin [default=0]
+  - predict margin instead of transformed probability
