@@ -4,8 +4,8 @@ Before running XGboost, we must set three types of parameters, general parameter
 - Task parameters depends on the learning scenario, for example, regression tasks may use different parameters with ranking tasks. 
 
 ### General Parameters
-* booster_type [default=0]
-  - which booster to use. 0 means using tree boosters, 1 means using linear boosters. The details about different boosters are described [here](https://github.com/tqchen/xgboost/wiki#boosters). 
+* booster [default=gbtree]
+  - which booster to use, can be gbtree or gblinear. The details about different boosters are described [here](https://github.com/tqchen/xgboost/wiki#boosters). 
 * silent [default=1]
   - 1 means printing running messages, 0 means silent mode.
 * nthread 
@@ -28,11 +28,8 @@ Before running XGboost, we must set three types of parameters, general parameter
   - minimum sum of instance weight(hessian) needed in a child. If the tree partition step results in a leaf node with the sum of instance weight less than bst:min_child_weight, then the building process will give up further partitioning. In linear regression mode, this simply corresponds to minimum number of instances needed to be in each node. The larger, the more conservative the algorithm will be.
 * bst:subsample [default=1] 
   - subsample ratio of the training instance. Setting it to 0.5 means that XGBoost randomly collected half of the data instances to grow trees and this will prevent overfitting.
-* bst:tree_maker [default=1] 
-  - Constructing method to build a tree, different methods may have slight different efficiency, recommend to use default option
-  - 0: Old tree maker adapted from SVDFeature, normally not needed
-  - 1: Column major expansion parallel tree maker, this is the most memory efficient one
-  - 2: Row major expansion parallel tree maker
+* bst:colsample_bytree [default=1]
+  - subsample ratio of columns when constructing each tree.
 
 #### Parameter for Linear Booster
 * bst:lambda [default=0]
