@@ -103,9 +103,9 @@ After you save your model, you can load model file at anytime by using
 ```python
 bst = xgb.Booster({'nthread':4}) #init model
 bst.load_model("model.bin") # load data
+```
 
 =
-
 #### Prediction
 After you training/loading a model and preparing the data, you can start to do prediction.
 ```python
