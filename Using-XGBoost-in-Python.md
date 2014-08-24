@@ -6,7 +6,7 @@ This page will introduce XGBoost Python module, including:
 * [Train Model](#training-model)
 * [Prediction](#prediction)
 
-A [walk through python example](https://github.com/tqchen/xgboost/blob/master/python/example/demo.py) for UCI Mushroom dataset is provided.
+A [walk through python example](https://github.com/tqchen/xgboost/blob/master/wrapper/python-example/demo.py) for UCI Mushroom dataset is provided.
 
 =
 #### Building and Import
