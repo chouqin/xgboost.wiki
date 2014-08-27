@@ -39,13 +39,13 @@ objective = binary:logistic
 
 # Tree Booster Parameters
 # step size shrinkage
-bst:eta = 1.0 
+eta = 1.0 
 # minimum loss reduction required to make a further partition
-bst:gamma = 1.0 
+gamma = 1.0 
 # minimum sum of instance weight(hessian) needed in a child
-bst:min_child_weight = 1 
+min_child_weight = 1 
 # maximum depth of a tree
-bst:max_depth = 3 
+max_depth = 3 
 
 # Task Parameters
 # the number of round to do boosting
@@ -65,9 +65,9 @@ The parameters shown in the example gives the most common ones that are needed t
 If you are interested in more parameter settings, the complete parameter settings and detailed desciptions are [here](https://github.com/tqchen/xgboost/wiki/Parameters). Besides putting the parameters in the configuration file, we can set them by passing them as arguments as blow:
 
 ```
-../../xgboost mushroom.conf bst:max_depth=6
+../../xgboost mushroom.conf max_depth=6
 ```
-This means that the parameter bst:max_depth will be set as 6 rather than 3 in the conf file. When you use command line, make sure bst:max_depth=6 is passed in as single argument, i.e. do not contain space in the argument. When a parameter setting is provided in both command line input and  the config file, the command line setting will override the setting in config file.
+This means that the parameter max_depth will be set as 6 rather than 3 in the conf file. When you use command line, make sure max_depth=6 is passed in as single argument, i.e. do not contain space in the argument. When a parameter setting is provided in both command line input and  the config file, the command line setting will override the setting in config file.
 
 In this example, we use tree booster for gradient boosting. If you would like to use linear booster for regression, you can keep all the parameters except booster and the tree booster parameters as below:
 ```conf 
@@ -78,11 +78,11 @@ booster = gblinear
 
 # Change Tree Booster Parameters into Linear Booster Parameters
 # L2 regularization term on weights, default 0
-bst:lambda = 0.01
+lambda = 0.01
 # L1 regularization term on weights, default 0
-bst:alpha = 0.01 
+alpha = 0.01 
 # L2 regularization term on bias, default 0
-bst:lambda_bias = 0.01 
+lambda_bias = 0.01 
 
 # Regression Parameters
 ...
