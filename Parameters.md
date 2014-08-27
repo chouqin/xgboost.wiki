@@ -12,31 +12,32 @@ Before running XGboost, we must set three types of parameters, general parameter
   - number of parallel threads used to run xgboost
 * num_pbuffer [set automatically by xgboost, no need to be set by user]
   - size of prediction buffer, normally set to number of training instances. The buffers are used to save the prediction results of last boosting step. 
-* bst:num_feature [set automatically by xgboost, no need to be set by user]
+* num_feature [set automatically by xgboost, no need to be set by user]
   - feature dimension used in boosting, set to maximum dimension of the feature
 
 ### Booster Parameters
+From xgboost-unity, the ```bst:``` prefix is no longer needed for booster parameters. Parameter with or without bst: prefix will be equivalent(i.e. both bst:eta and eta will be valid parameter setting) .
 
 #### Parameter for Tree Booster
-* bst:eta [default=0.3] 
-  - step size shrinkage used in update to prevents overfitting. After each boosting step, we can directly get the weights of new features. and bst:eta actually shrinkage the feature weights to make the boosting process more conservative. 
-* bst:gamma 
+* eta [default=0.3] 
+  - step size shrinkage used in update to prevents overfitting. After each boosting step, we can directly get the weights of new features. and eta actually shrinkage the feature weights to make the boosting process more conservative. 
+* gamma 
   - minimum loss reduction required to make a further partition on a leaf node of the tree. the larger, the more conservative the algorithm will be. 
-* bst:max_depth [default=6] 
+* max_depth [default=6] 
   - maximum depth of a tree
-* bst:min_child_weight [default=1] 
-  - minimum sum of instance weight(hessian) needed in a child. If the tree partition step results in a leaf node with the sum of instance weight less than bst:min_child_weight, then the building process will give up further partitioning. In linear regression mode, this simply corresponds to minimum number of instances needed to be in each node. The larger, the more conservative the algorithm will be.
-* bst:subsample [default=1] 
+* min_child_weight [default=1] 
+  - minimum sum of instance weight(hessian) needed in a child. If the tree partition step results in a leaf node with the sum of instance weight less than min_child_weight, then the building process will give up further partitioning. In linear regression mode, this simply corresponds to minimum number of instances needed to be in each node. The larger, the more conservative the algorithm will be.
+* subsample [default=1] 
   - subsample ratio of the training instance. Setting it to 0.5 means that XGBoost randomly collected half of the data instances to grow trees and this will prevent overfitting.
-* bst:colsample_bytree [default=1]
+* colsample_bytree [default=1]
   - subsample ratio of columns when constructing each tree.
 
 #### Parameter for Linear Booster
-* bst:lambda [default=0]
+* lambda [default=0]
   - L2 regularization term on weights
-* bst:alpha [default=0]
+* alpha [default=0]
   - L1 regularization term on weights 
-* bst:lambda_bias 
+* lambda_bias 
   - L2 regularization term on bias, default 0(no L1 reg on bias because it is not important)
 
 ### Task Parameters 
