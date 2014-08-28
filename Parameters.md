@@ -50,12 +50,6 @@ From xgboost-unity, the ```bst:``` prefix is no longer needed for booster parame
  - "binary:logitraw" --logistic regression for binary classification, output score before logistic transformation
  - "multi:softmax" --set XGBoost to do multiclass classification using the softmax objective, you also need to set num_class(number of classes)
  - "rank:pairwise" --set XGBoost to do ranking task by minimizing the pairwise loss
-* num_round 
- - the number of round for boosting.
-* data 
-  - The path of training data
-* test:data  
-  - The path of test data to do prediction
 * base_score [ default=0.5 ]
   - the initial prediction score of all instances, global bias
 * eval_metric [ default according to objective ] 
@@ -74,6 +68,14 @@ From xgboost-unity, the ```bst:``` prefix is no longer needed for booster parame
  -  whether create binary buffer for text input, this normally will speedup loading when do training repeatively 
 * seed [ default=0 ]
  - random number seed.
+### Console Parameters
+The following parameters are only used in the console version of xgboost
+* num_round 
+ - the number of round for boosting.
+* data 
+  - The path of training data
+* test:data  
+  - The path of test data to do prediction
 * save_period [default=0] 
  - the period to save the model, setting save_period=10 means that for every 10 rounds XGBoost will save the model, setting it to 0 means not save any model during training.
 * task [default=train] options: train, pred, eval, dump
