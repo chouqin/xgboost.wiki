@@ -64,13 +64,14 @@ From xgboost-unity, the ```bst:``` prefix is no longer needed for booster parame
   - "map":[Mean average precision](http://en.wikipedia.org/wiki/Mean_average_precision#Mean_average_precision)
   - "ndcg@n","map@n": n can be assigned as an integer to cut off the top positions in the lists for evaluation.
   - "ndcg-","map-","ndcg@n-","map@n-": In XGBoost, NDCG and MAP will evaluate the score of a list without any positive samples as 1. By adding "-" in the evaluation metric XGBoost will evaluate these score as 0 to be consistent under some conditions.
-* use_buffer [ default=1 ]
- -  whether create binary buffer for text input, this normally will speedup loading when do training repeatively 
+training repeatively 
 * seed [ default=0 ]
  - random number seed.
 
 ### Console Parameters
 The following parameters are only used in the console version of xgboost
+* use_buffer [ default=1 ]
+ -  whether create binary buffer for text input, this normally will speedup loading when do 
 * num_round 
  - the number of round for boosting.
 * data 
