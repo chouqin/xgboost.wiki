@@ -1,8 +1,8 @@
 Before running XGboost, we must set three types of parameters, general parameters, booster parameters and task parameters:
 - General parameters relates to which booster we are using to do boosting, commonly tree or linear model
 - Booster parameters depends on which booster you have chosen
-- Task parameters depends on the learning scenario, for example, regression tasks may use different parameters with ranking tasks. 
-
+- Task parameters that decides on the learning scenario, for example, regression tasks may use different parameters with ranking tasks. 
+- In addition to these parameters, there can be console parameters that relates to behavior of console version of xgboost(e.g. when to save model)
 
 ### General Parameters
 * booster [default=gbtree]
@@ -68,6 +68,7 @@ From xgboost-unity, the ```bst:``` prefix is no longer needed for booster parame
  -  whether create binary buffer for text input, this normally will speedup loading when do training repeatively 
 * seed [ default=0 ]
  - random number seed.
+
 ### Console Parameters
 The following parameters are only used in the console version of xgboost
 * num_round 
