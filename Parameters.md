@@ -53,7 +53,8 @@ From xgboost-unity, the ```bst:``` prefix is no longer needed for booster parame
 * base_score [ default=0.5 ]
   - the initial prediction score of all instances, global bias
 * eval_metric [ default according to objective ] 
-  - evaluation metrics for validation data, a default metric will be assigned according to objective( rmse for regression, and error for classification, mean average precision for ranking )
+  - evaluation metrics for validation data, a default metric will be assigned according to objective( rmse for regression, and error for classification, mean average precision for ranking ) 
+  - User can add multiple evaluation metrics, for python user, remember to pass the metrics in as list of parameters pairs instead of map, so that latter 'eval_metric' won't override previous one
   - The choices are listed below:
   - "rmse": [root mean square error](http://en.wikipedia.org/wiki/Root_mean_square_error)
   - "logloss": negative [log-likelihood](http://en.wikipedia.org/wiki/Log-likelihood)
