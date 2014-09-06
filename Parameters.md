@@ -5,7 +5,7 @@ Before running XGboost, we must set three types of parameters, general parameter
 - In addition to these parameters, there can be console parameters that relates to behavior of console version of xgboost(e.g. when to save model)
 
 ### Parameters in R Package
-In R-package, you can use .(dot) to replace under score in the parameters, so max.depth and max_depth are equivalent parameters.
+In R-package, you can use .(dot) to replace under score in the parameters, for example, you can use max.depth as max_depth. The underscore parameters are also valid in R.
 
 ### General Parameters
 * booster [default=gbtree]
