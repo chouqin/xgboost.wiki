@@ -4,6 +4,9 @@ Before running XGboost, we must set three types of parameters, general parameter
 - Task parameters that decides on the learning scenario, for example, regression tasks may use different parameters with ranking tasks. 
 - In addition to these parameters, there can be console parameters that relates to behavior of console version of xgboost(e.g. when to save model)
 
+### Parameters in R Package
+In R-package, you can use .(dot) to replace under score in the parameters, so max.depth and max_depth are equivalent parameters.
+
 ### General Parameters
 * booster [default=gbtree]
   - which booster to use, can be gbtree or gblinear. The details about different boosters are described [here](https://github.com/tqchen/xgboost/wiki#boosters). 
