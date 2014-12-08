@@ -7,7 +7,7 @@ XGBoost (short for eXtreme Gradient Boosting) is an efficient general purpose gr
 * [Ranking](https://github.com/tqchen/xgboost/wiki/Ranking)
 * See more examples in the [demo folder](../blob/master/demo)
 
-## Informations
+## Information
 * [Input Data Format](https://github.com/tqchen/xgboost/wiki/Input-Data-Format)
 * [Python Interface](https://github.com/tqchen/xgboost/wiki/Using-XGBoost-in-Python)
 
