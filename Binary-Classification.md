@@ -6,7 +6,6 @@ The path of the binary classification demo is at [demo/binary_classification](..
 ### Tutorial
 #### Generate Input Data
 XGBoost takes LibSVM format. An example of faked input data is below:
-An example of faked input data is below:
 ```
 1 101:1.2 102:0.03
 0 1:2.1 10001:300 10002:400 
