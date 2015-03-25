@@ -1,5 +1,5 @@
 ### Introduction
-Using XGBoost for regression is very similar to using it for binary classification. We suggest that you can refer to the [binary classification demo](https://github.com/tqchen/xgboost/wiki/binary-classification) first. In XGBoost if we use negative log likelihood as the loss function for regression, the training procedure is same as training binary classifier of XGBoost. 
+Using XGBoost for regression is very similar to using it for binary classification. We suggest that you can refer to the [binary classification demo](https://github.com/dmlc/xgboost/wiki/binary-classification) first. In XGBoost if we use negative log likelihood as the loss function for regression, the training procedure is same as training binary classifier of XGBoost. 
 
 ### Tutorial
 The path of the regression demo is at [demo/regression](../blob/master/demo/regression). The dataset we used is the [computer hardware dataset from UCI repository](https://archive.ics.uci.edu/ml/datasets/Computer+Hardware). The demo for regression is almost the same as the [binary classification demo](https://github.com/tqchen/xgboost/wiki/Binary-Classification), except a little difference in general parameter:
