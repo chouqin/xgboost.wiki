@@ -9,12 +9,8 @@ This page will introduce XGBoost Python module, including:
 A [walk through python example](https://github.com/tqchen/xgboost/blob/master/demo/guide-python) for UCI Mushroom dataset is provided.
 
 =
-#### Building and Import
-To use XGBoost Python interface, you need to build essential lib first. Building is easy:
-```bash
-cd python
-make
-```
+#### Import
+
 To import XGBoost, you need to set XGBoost python folder into python path, like this
 ```python
 import sys
