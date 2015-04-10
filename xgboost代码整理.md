@@ -100,4 +100,19 @@ NodeEntry，树的每一个节点保存一份数据。
 * model parameter: num_pbuffer, num_output_group,  pred_buffer_size
 * num_group * num_buffer * (size_leaf_vector + 1)
 * 
+* GBTree.DoBoost只处理一次迭代
 
+### BoostLearner
+
+* seed, seed_per_iteration
+* pred_buffer_size, prob_buffer_row
+* evaluator_: evaluator set
+* obj_: objective function
+* preds
+* gpair
+
+#### CacheEntry
+
+* mat
+* buffer_offset
+* num_row
