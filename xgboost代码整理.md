@@ -1,66 +1,66 @@
-# xgboostæºç é˜…è¯»
+# xgboost源码阅读
 
-## åŸºç¡€æ•°æ®ç»“æž„
+## 基础数据结构
 
 ### BoosterInfo
-* root_index: ç”¨äºŽèŽ·å–rootï¼Œæ¯ä¸€ä¸ªæ ·æœ¬çš„root
-* fold_index: åœ¨cvgradstatsé‡Œé¢è¢«ç”¨åˆ°ï¼Œç”¨äºŽk_fold cross validationã€‚
+* root_index: 用于获取root，每一个样本的root
+* fold_index: 在cvgradstats里面被用到，用于k_fold cross validation。
 
 ### SparseBatch
 
-sparseçŸ©é˜µ
+sparse矩阵
 
 
 ## Gradient Boost Tree
 
 ### TreeModel
 
-* leaf_vector: å’ŒCVGradstatsä¸€æ ·å¤§å°ï¼Œä¿å­˜weightã€‚
-* getDepth: èŽ·å–èŠ‚ç‚¹çš„æ·±åº¦ï¼Œæœ‰å¯èƒ½è·³è¿‡å³å„¿å­ï¼ˆä¸ºä»€ä¹ˆï¼Ÿï¼‰
-* maxDepth: èŽ·å–æœ€å¤§çš„æ·±åº¦ï¼ŒèŽ·å–æ‰€æœ‰æ ‘çš„æœ€å¤§æ·±åº¦
-* num_rootsï¼Œä¸€æ£µæ ‘æ€Žä¹ˆå¯èƒ½ä¼šæœ‰å¤šä¸ªrootã€‚
+* leaf_vector: 和CVGradstats一样大小，保存weight。
+* getDepth: 获取节点的深度，有可能跳过右儿子（为什么？）
+* maxDepth: 获取最大的深度，获取所有树的最大深度
+* num_roots，一棵树怎么可能会有多个root。
 
 ### RTreeNodeStat
 
-* loss_chg: losså˜åŒ–ï¼ˆæ ¹æ®å½“å‰çš„splitï¼Ÿï¼‰
+* loss_chg: loss变化（根据当前的split？）
 * sum_hess:
-* base_weight: å½“å‰èŠ‚ç‚¹çš„weight?ä¸å¤ªæ˜Žç™½æ˜¯ä»€ä¹ˆï¼Œå…¶å®žä¹Ÿå°±æ˜¯è®¡ç®—å‡ºæ¥çš„å€¼ã€‚ä¹Ÿå°±æ˜¯é¢„æµ‹å€¼ã€‚
-* leaf_child_cnt: å¶å­èŠ‚ç‚¹çš„ä¸ªæ•°
+* base_weight: 当前节点的weight?不太明白是什么，其实也就是计算出来的值。也就是预测值。
+* leaf_child_cnt: 叶子节点的个数
 
 ### Params
 
-åŸºæœ¬çš„é…ç½®ï¼Œ åŠ ä¸Šä¸€äº›å‡½æ•°ï¼š
+基本的配置， 加上一些函数：
 
-* min_child_weight: å’Œhessæœ‰ä»€ä¹ˆå…³ç³»ï¼Ÿ
-* æ ¹æ®sum_gradå’Œsum_weightè®¡ç®—weight, loss_gainã€‚
-* need_forward_search: è·Ÿdefault directionæœ‰å…³ï¼Œ need_backward_searchã€‚
-* sketch_size: ä¸å¤ªæ¸…æ¥š
+* min_child_weight: 和hess有什么关系？
+* 根据sum_grad和sum_weight计算weight, loss_gain。
+* need_forward_search: 跟default direction有关， need_backward_search。
+* sketch_size: 不太清楚
 
 
 ### GradStats
 
-åŒ…å«sum_grad, sum_hessiançš„å¯¹ã€‚
+包含sum_grad, sum_hessian的对。
 
- CVGradStatsç»§æ‰¿GradStatsï¼Œç”¨GradStatsçš„æ•°ç»„ï¼Œä¿å­˜äº†trainå’Œvalidateçš„statsã€‚
+ CVGradStats继承GradStats，用GradStats的数组，保存了train和validate的stats。
 
-setLeafVec: æ ¹æ®trainè®¡ç®—å‡ºçš„weightï¼Œæ›´æ–°ä¸ºvecæ•°ç»„ã€‚
+setLeafVec: 根据train计算出的weight，更新为vec数组。
 
 ### SplitEntry
 
-è®°å½•ä¸€ä¸ªsplitçš„ä¿¡æ¯ï¼š
+记录一个split的信息：
 
-* NeedReplaceï¼Œåˆ¤æ–­ä¸¤ä¸ªsplitå“ªä¸ªæ›´å¥½ï¼Œæ›´åå‘äºŽé€‰æ‹©split_indexæ›´ä½Žçš„ã€‚
+* NeedReplace，判断两个split哪个更好，更偏向于选择split_index更低的。
 
 
 ### Updater
 
-æ ¹æ®æ•°æ®å’Œgrad_pairï¼Œå¯¹treeè¿›è¡Œæ›´æ–°ã€‚ç›®å‰çš„Updater:
+根据数据和grad_pair，对tree进行更新。目前的Updater:
 
 #### TreePruner
 
-* åŒ…å«param, syncher
-* updateçš„æ—¶å€™æ ¹æ®æ ‘çš„å¤§å°ç¼©æ”¾learning rateï¼ˆä¸ºä»€ä¹ˆï¼Ÿï¼‰
-* é€’å½’åœ°prune treeï¼ŒæŠŠå¶å­èŠ‚ç‚¹çš„çˆ¶äº²èŠ‚ç‚¹çš„å€¼è®¾ä¸ºå¯¹åº”nodeStatså€¼* learning rateã€‚
+* 包含param, syncher
+* update的时候根据树的大小缩放learning rate（为什么？）
+* 递归地prune tree，把叶子节点的父亲节点的值设为对应nodeStats值* learning rate。
 * 
 
 #### TreeSyncher
@@ -69,28 +69,28 @@ setLeafVec: æ ¹æ®trainè®¡ç®—å‡ºçš„weightï¼Œæ›´æ–
 
 #### Refresher
 
-* æ ¹æ®ç®—å‡ºæ¥çš„gpairï¼Œæ›´æ–°æ¯ä¸€ä¸ªèŠ‚ç‚¹çš„weight, loss_gainç­‰ä¿¡æ¯ã€‚ç»Ÿè®¡ä¿¡æ¯çš„æ­¥éª¤æ˜¯åˆ†å¸ƒå¼çš„ã€‚
+* 根据算出来的gpair，更新每一个节点的weight, loss_gain等信息。统计信息的步骤是分布式的。
 
 
 #### ColMaker
 
-ä¸»è¦å®ŒæˆåŠŸèƒ½çš„æ˜¯builderã€‚è°ƒç”¨builder.updateï¼Œæ¯æ¬¡æ›´æ–°ä¸€æ£µæ ‘ã€‚
+主要完成功能的是builder。调用builder.update，每次更新一棵树。
 
 * feat_index: shuffle index for feature
-* position: instanceå¤„äºŽæ ‘çš„ä»€ä¹ˆä½ç½®ã€‚
-* stemp, snodeä¿å­˜statsã€‚
-* qexpand: ä¿å­˜éœ€è¦åˆ†éš”çš„èŠ‚ç‚¹é˜Ÿåˆ—ã€‚
-* InitData: ç”³è¯·å†…å­˜ï¼Œåˆå§‹åŒ–positionã€‚
-* InitNewNode: æ›´æ–°éœ€è¦è¢«åˆ’åˆ†èŠ‚ç‚¹çš„æ•°æ®ï¼Œweight, lossç­‰ã€‚
+* position: instance处于树的什么位置。
+* stemp, snode保存stats。
+* qexpand: 保存需要分隔的节点队列。
+* InitData: 申请内存，初始化position。
+* InitNewNode: 更新需要被划分节点的数据，weight, loss等。
 
 
-ThreadEntry: ä¸€ä¸ªthreadä¿å­˜çš„æ•°æ®
+ThreadEntry: 一个thread保存的数据
 
 * stats, stats_extra
 * last_value, first_value
 * best: best split
 
-NodeEntryï¼Œæ ‘çš„æ¯ä¸€ä¸ªèŠ‚ç‚¹ä¿å­˜ä¸€ä»½æ•°æ®ã€‚
+NodeEntry，树的每一个节点保存一份数据。
 
 
 ### GBTree
@@ -100,7 +100,7 @@ NodeEntryï¼Œæ ‘çš„æ¯ä¸€ä¸ªèŠ‚ç‚¹ä¿å­˜ä¸�
 * model parameter: num_pbuffer, num_output_group,  pred_buffer_size
 * num_group * num_buffer * (size_leaf_vector + 1)
 * 
-* GBTree.DoBooståªå¤„ç†ä¸€æ¬¡è¿­ä»£
+* GBTree.DoBoost只处理一次迭代
 
 ### BoostLearner
 
@@ -110,7 +110,7 @@ NodeEntryï¼Œæ ‘çš„æ¯ä¸€ä¸ªèŠ‚ç‚¹ä¿å­˜ä¸�
 * obj_: objective function
 * preds
 * gpair
-* cache_:ä¿å­˜ä¸€ç³»åˆ—çš„cache entryï¼Œæœ‰ä»€ä¹ˆç”¨ï¼Ÿ
+* cache_:保存一系列的cache entry，有什么用？
 * base_score
 
 #### CacheEntry
@@ -118,3 +118,4 @@ NodeEntryï¼Œæ ‘çš„æ¯ä¸€ä¸ªèŠ‚ç‚¹ä¿å­˜ä¸�
 * mat
 * buffer_offset
 * num_row
+
